@@ -423,7 +423,8 @@
   "typed": "A fast-paced montage of a chef cooking in a professional kitchen",
   "kind": "video",
   "src": "media/gallery/tpl-14.mp4",
-  "poster": "media/gallery/tpl-14.jpg"
+  "poster": "media/gallery/tpl-14.jpg",
+  "audio": true
  },
  "tpl-16": {
   "id": "tpl-16",
@@ -433,7 +434,8 @@
   "typed": "A luxury watch rotating under studio lighting on a clean surface",
   "kind": "video",
   "src": "media/gallery/tpl-16.mp4",
-  "poster": "media/gallery/tpl-16.jpg"
+  "poster": "media/gallery/tpl-16.jpg",
+  "audio": true
  },
  "tpl-19": {
   "id": "tpl-19",
@@ -443,7 +445,8 @@
   "typed": "A human face dissolving into ocean waves and clouds",
   "kind": "video",
   "src": "media/gallery/tpl-19.mp4",
-  "poster": "media/gallery/tpl-19.jpg"
+  "poster": "media/gallery/tpl-19.jpg",
+  "audio": true
  },
  "tpl-20": {
   "id": "tpl-20",
@@ -453,7 +456,8 @@
   "typed": "A figure walking down an empty hallway at midnight",
   "kind": "video",
   "src": "media/gallery/tpl-20.mp4",
-  "poster": "media/gallery/tpl-20.jpg"
+  "poster": "media/gallery/tpl-20.jpg",
+  "audio": true
  },
  "tpl-21": {
   "id": "tpl-21",
@@ -463,7 +467,8 @@
   "typed": "A dramatic scene contrasted with a satisfying kinetic sand cut",
   "kind": "video",
   "src": "media/gallery/tpl-21.mp4",
-  "poster": "media/gallery/tpl-21.jpg"
+  "poster": "media/gallery/tpl-21.jpg",
+  "audio": true
  },
  "tpl-22": {
   "id": "tpl-22",
@@ -473,7 +478,8 @@
   "typed": "Gentle waves on a dark ocean under moonlight",
   "kind": "video",
   "src": "media/gallery/tpl-22.mp4",
-  "poster": "media/gallery/tpl-22.jpg"
+  "poster": "media/gallery/tpl-22.jpg",
+  "audio": true
  },
  "tpl-15": {
   "id": "tpl-15",
@@ -483,7 +489,8 @@
   "typed": "A detective arrives at an abandoned warehouse at night",
   "kind": "video",
   "src": "media/gallery/tpl-15.mp4",
-  "poster": "media/gallery/tpl-15.jpg"
+  "poster": "media/gallery/tpl-15.jpg",
+  "audio": true
  },
  "tpl-18": {
   "id": "tpl-18",
@@ -493,6 +500,7 @@
   "typed": "Earth's last defenders stand at the gate of a collapsing city",
   "kind": "video",
   "src": "media/gallery/tpl-18.mp4",
-  "poster": "media/gallery/tpl-18.jpg"
+  "poster": "media/gallery/tpl-18.jpg",
+  "audio": true
  }
 }
