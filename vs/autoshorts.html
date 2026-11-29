@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyForge vs AutoShorts.ai: pay once instead of monthly</title>
+<meta name="description" content="An honest comparison of MoneyForge and AutoShorts.ai for faceless shorts: price, limits, where it runs, and when each one is the better choice. AutoShorts.ai prices checked 29 November 2026.">
+<link rel="canonical" href="https://moneyforgestudio.com/vs/autoshorts.html">
+<meta property="og:title" content="MoneyForge vs AutoShorts.ai: pay once instead of monthly">
+<meta property="og:description" content="An honest comparison of MoneyForge and AutoShorts.ai for faceless shorts: price, limits, where it runs, and when each one is the better choice. AutoShorts.ai prices checked 29 November 2026.">
+<meta property="og:url" content="https://moneyforgestudio.com/vs/autoshorts.html">
+<meta property="og:image" content="https://moneyforgestudio.com/media/pins/tpl-2.jpg">
+<link rel="icon" href="/media/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/favicon/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #F5F1EA; --surface: #EBE4D8; --border: #D2C6B0;
+    --accent: #C15F26; --text: #211A14; --text-dim: #5C5044; --text-faint: #6F6152;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15100D; --surface: #1F1812; --border: #3A2E22; --accent: #E2793A; --text: #F2EAE0; --text-dim: #B8AC9E; --text-faint: #8A7E70; }
+  }
+  :root[data-theme="dark"] { --bg: #15100D; --surface: #1F1812; --border: #3A2E22; --accent: #E2793A; --text: #F2EAE0; --text-dim: #B8AC9E; --text-faint: #8A7E70; }
+  :root[data-theme="light"] { --bg: #F5F1EA; --surface: #EBE4D8; --border: #D2C6B0; --accent: #C15F26; --text: #211A14; --text-dim: #5C5044; --text-faint: #6F6152; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--border); padding: 20px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { font-weight: 700; letter-spacing: 0.02em; }
+  .wordmark span { color: var(--accent); }
+  .back { color: var(--text-dim); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--accent); }
+  main { padding: 48px 0 80px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 20px; margin: 44px 0 12px; }
+  p.lede { color: var(--text-dim); margin-top: 0; font-size: 18px; }
+  a { color: var(--accent); }
+  .small { font-size: 14px; color: var(--text-faint); }
+
+  .plate {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    margin-top: 28px;
+  }
+  .plate::before, .plate::after,
+  .plate .bl, .plate .br { content: ""; position: absolute; width: 14px; height: 14px; }
+  .plate::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+  .plate::after  { top: -1px; right: -1px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+  .plate .bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+  .plate .br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+
+  .btn {
+    display: inline-block; background: var(--accent); color: #100C09;
+    font-weight: 600; font-size: 16px; letter-spacing: 0.01em;
+    padding: 13px 24px; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .hero { display: grid; grid-template-columns: 1fr 230px; gap: 40px; align-items: center; margin-bottom: 36px; }
+  .hero h1 { margin-top: 0; font-size: clamp(26px, 3.4vw, 30px); line-height: 1.2; text-wrap: balance; }
+  .showcase { margin: 0; }
+  .showcase .frame { position: relative; padding: 8px; border: 1px solid var(--border); background: var(--surface); }
+  .showcase .frame::before, .showcase .frame::after { content: ""; position: absolute; width: 14px; height: 14px; }
+  .showcase .frame::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+  .showcase .frame::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+  .showcase .frame .slide { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; background: var(--bg); opacity: 0; transition: opacity .6s ease; }
+  .showcase .frame .slide.on { opacity: 1; }
+  .showcase .frame { aspect-ratio: 9 / 16; }
+  .show-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .show-label { font-size: 13px; color: var(--text); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .show-dots { display: inline-flex; gap: 6px; }
+  .show-dots button { width: 8px; height: 8px; padding: 0; border: 1px solid var(--text-faint); background: transparent; cursor: pointer; }
+  .show-dots button[aria-current="true"] { background: var(--accent); border-color: var(--accent); }
+  .see-all { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--accent); text-decoration: none; }
+  .see-all:hover { text-decoration: underline; }
+  .showcase figcaption { font-size: 13px; color: var(--text-faint); margin-top: 6px; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; gap: 24px; } .showcase { max-width: 240px; } }
+  .phone-note { display: none; }
+  @media (max-width: 720px), (pointer: coarse) { .phone-note { display: block; margin-top: 10px; } }
+  .cta-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+
+  ul.checks { padding-left: 20px; margin: 8px 0 0; }
+  ul.checks li { margin: 4px 0; }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin: 8px 0; }
+
+  table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.spec td { border-bottom: 1px solid var(--border); padding: 9px 4px; vertical-align: top; }
+  table.spec td:first-child { color: var(--text-dim); width: 42%; }
+</style>
+<style>
+  .wrap { max-width: 860px; }
+  .vs-table { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: 15px; }
+  .vs-table th, .vs-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .vs-table thead th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+  .vs-table thead th.us { color: var(--accent); }
+  .vs-table td.us { background: var(--surface); }
+  .vs-table th[scope=row] { width: 18%; color: var(--text-dim); font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+  .two .plate { margin: 0; }
+  .two ul { margin: 8px 0 0; padding-left: 18px; }
+  .two li { margin: 6px 0; }
+  .note { font-size: 13px; color: var(--text-faint); }
+  .yearly { font-size: 17px; margin: 18px 0 0; }
+  .yearly b { color: var(--accent); }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } .vs-table th[scope=row] { width: 26%; } .vs-table { font-size: 14px; } }
+</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e38a5fd4d5424fdfbf06c1cb4d2fab78"}'></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="../" style="text-decoration:none; color:var(--text)">MONEY<span>FORGE</span></a>
+    <a class="back" href="../">← Back</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>MoneyForge vs AutoShorts.ai</h1>
+    <p class="lede">Both make faceless short videos with AI. AutoShorts.ai is a monthly cloud service; MoneyForge is a one-time app that runs on your own NVIDIA graphics card. Here is how they compare, and when each one is the better pick.</p>
+
+    <table class="vs-table">
+      <thead><tr><th></th><th class="us" scope="col">MoneyForge</th><th scope="col">AutoShorts.ai</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Price</th><td class="us">$49 once (Personal) or $99 once (Pro), Early Access</td><td>$19, $39 or $69 per month (Starter, Daily, Hardcore)</td></tr>
+        <tr><th scope="row">How you pay</th><td class="us">One-time purchase. No subscription, no credits.</td><td>Monthly subscription; their pricing section offers “2 months free”.</td></tr>
+        <tr><th scope="row">Limits</th><td class="us">No video or credit limit: you can make as many as your PC has time for.</td><td>Starter posts 3 times a week, Daily once a day, Hardcore twice a day; 1 series and 27, 62 or 124 motion credits a month.</td></tr>
+        <tr><th scope="row">Where it runs</th><td class="us">Runs on your own Windows PC with an NVIDIA graphics card. Files stay on your PC.</td><td>Runs in the cloud, in a web browser.</td></tr>
+        <tr><th scope="row">What you need</th><td class="us">Windows 10/11 and an NVIDIA card: 4 GB for images and narrated shorts, 12 GB for AI video.</td><td>Any device with a browser.</td></tr>
+        <tr><th scope="row">Posting</th><td class="us">One-click posting to YouTube today; Facebook, Instagram, Threads and TikTok as each platform approves. Until then, download and upload in that app.</td><td>Auto-posts each new video of a series to your channel.</td></tr>
+        <tr><th scope="row">Try it</th><td class="us">Free 7-day trial with every Personal feature, no card.</td><td>A free plan that makes 1 video.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">AutoShorts.ai details from <a href="https://autoshorts.ai/#pricing" rel="nofollow noopener" target="_blank">their pricing page</a>, checked 29 November 2026. Prices change, so check their site for today's offer.</p>
+
+    <p class="yearly">Over one year, AutoShorts.ai Daily costs $468 ($39 × 12); MoneyForge Personal is <b>$49 once</b>.</p>
+
+    <h2>Which one is right for you?</h2>
+    <div class="two">
+      <div class="plate"><div class="bl"></div><div class="br"></div>
+        <strong>Pick AutoShorts.ai if</strong>
+        <ul><li>You don’t have a Windows PC with an NVIDIA card (or you’re on a Mac).</li><li>You want a series posted automatically every day without keeping a PC on.</li><li>You only need one channel with one video a day and don’t mind a monthly fee.</li></ul>
+      </div>
+      <div class="plate"><div class="bl"></div><div class="br"></div>
+        <strong>Pick MoneyForge if</strong>
+        <ul><li>You already have an NVIDIA graphics card and want to stop paying every month.</li><li>You want more than one video a day, or many channels, without buying more credits.</li><li>You want your files, voices and characters to stay on your own PC.</li><li>You want more than shorts: images, lyric music videos, multi-scene movies (12 GB) and 7 narration languages.</li></ul>
+      </div>
+    </div>
+
+    <h2>See what MoneyForge makes</h2>
+    <p>Every example in the <a href="../styles.html">Styles gallery</a> is a real output, most made on a laptop with a 4 GB card. Then try it on your own PC for 7 days, free.</p>
+    <div class="cta-row">
+      <a class="btn" href="../trial.html?utm_source=site&amp;utm_campaign=vs-autoshorts">Try MoneyForge free for 7 days →</a>
+      <span class="small">Windows + NVIDIA. No card needed.</span>
+    </div>
+
+    <p class="note" style="margin-top:40px">AutoShorts.ai is a trademark of its owner. MoneyForge is not affiliated with or endorsed by AutoShorts.ai.</p>
+  </div>
+</main>
+
+<script>
+  document.documentElement.setAttribute('data-theme',
+    localStorage.getItem('mf-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+</body>
+</html>
