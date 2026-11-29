@@ -414,5 +414,85 @@
   "kind": "video",
   "src": "media/gallery/lang-ko.mp4",
   "poster": "media/gallery/lang-ko.jpg"
+ },
+ "tpl-14": {
+  "id": "tpl-14",
+  "group": "video",
+  "label": "Viral IG/TikTok Clip",
+  "gpu": "12gb",
+  "typed": "A fast-paced montage of a chef cooking in a professional kitchen",
+  "kind": "video",
+  "src": "media/gallery/tpl-14.mp4",
+  "poster": "media/gallery/tpl-14.jpg"
+ },
+ "tpl-16": {
+  "id": "tpl-16",
+  "group": "video",
+  "label": "E-Commerce Product Showcase",
+  "gpu": "12gb",
+  "typed": "A luxury watch rotating under studio lighting on a clean surface",
+  "kind": "video",
+  "src": "media/gallery/tpl-16.mp4",
+  "poster": "media/gallery/tpl-16.jpg"
+ },
+ "tpl-19": {
+  "id": "tpl-19",
+  "group": "video",
+  "label": "Surreal Dream Morph",
+  "gpu": "12gb",
+  "typed": "A human face dissolving into ocean waves and clouds",
+  "kind": "video",
+  "src": "media/gallery/tpl-19.mp4",
+  "poster": "media/gallery/tpl-19.jpg"
+ },
+ "tpl-20": {
+  "id": "tpl-20",
+  "group": "video",
+  "label": "Lo-Fi CCTV / VHS Archive",
+  "gpu": "12gb",
+  "typed": "A figure walking down an empty hallway at midnight",
+  "kind": "video",
+  "src": "media/gallery/tpl-20.mp4",
+  "poster": "media/gallery/tpl-20.jpg"
+ },
+ "tpl-21": {
+  "id": "tpl-21",
+  "group": "video",
+  "label": "Split-Screen Satisfying Hook",
+  "gpu": "12gb",
+  "typed": "A dramatic scene contrasted with a satisfying kinetic sand cut",
+  "kind": "video",
+  "src": "media/gallery/tpl-21.mp4",
+  "poster": "media/gallery/tpl-21.jpg"
+ },
+ "tpl-22": {
+  "id": "tpl-22",
+  "group": "video",
+  "label": "Perfect Infinite Loop",
+  "gpu": "12gb",
+  "typed": "Gentle waves on a dark ocean under moonlight",
+  "kind": "video",
+  "src": "media/gallery/tpl-22.mp4",
+  "poster": "media/gallery/tpl-22.jpg"
+ },
+ "tpl-15": {
+  "id": "tpl-15",
+  "group": "video",
+  "label": "Narrative Multi-Shot Opener",
+  "gpu": "12gb",
+  "typed": "A detective arrives at an abandoned warehouse at night",
+  "kind": "video",
+  "src": "media/gallery/tpl-15.mp4",
+  "poster": "media/gallery/tpl-15.jpg"
+ },
+ "tpl-18": {
+  "id": "tpl-18",
+  "group": "video",
+  "label": "AI Blockbuster Trailer",
+  "gpu": "12gb",
+  "typed": "Earth's last defenders stand at the gate of a collapsing city",
+  "kind": "video",
+  "src": "media/gallery/tpl-18.mp4",
+  "poster": "media/gallery/tpl-18.jpg"
  }
 }
