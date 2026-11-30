@@ -164,6 +164,18 @@
     <ul class="tips"><li>Pick an idea you could make 30 videos about. If you run out of topics at video 5, pick another.</li><li>Keep one look: the same art style, caption style and voice on every video, so people recognise the channel.</li><li>Write a real script for each video. YouTube doesn’t pay for mass-produced or repetitive videos (it calls them “inauthentic content”), so each one needs its own idea.</li><li>Post on a steady rhythm you can keep for months, rather than a burst you can’t.</li></ul>
     <p class="note">YouTube’s rules: <a href="https://support.google.com/youtube/answer/1311392" rel="nofollow noopener" target="_blank">channel monetization policies</a>.</p>
 
+    <section class="plate kit" style="margin-top:40px">
+      <h2 style="margin-top:0">Free: 60 faceless Shorts scripts</h2>
+      <p>The <strong>Faceless Shorts Starter Kit</strong>: 60 ready-to-read scripts (10 each: scary stories, history,
+      strange facts, myths, fables and motivation),
+      10 hooks that work without a face, the caption rules, and a 30-day posting plan. A 10-page PDF that works
+      with any video tool, even on a phone.</p>
+      <div class="cta-row">
+        <a class="btn kit-link" href="https://kaya855.gumroad.com/l/faceless-shorts-kit?wanted=true&amp;utm_source=site&amp;utm_campaign=ideas-faceless-youtube-channel-ideas">Get the free kit →</a>
+        <span class="small">Enter your email on the next page; the PDF is sent to you.</span>
+      </div>
+    </section>
+
     <h2 style="margin-top:40px">Make these on your own PC</h2>
     <p>MoneyForge writes the script from a topic, draws the scenes, reads it aloud and adds the captions, on your own Windows PC with an NVIDIA graphics card. Pay once, no credits. More examples in the <a href="../styles.html">Styles gallery</a>.</p>
     <div class="cta-row">
@@ -188,6 +200,11 @@
     if (keep.get('utm_source') && keep.get('utm_campaign')) {
       document.querySelectorAll('a.trial-link').forEach(function (a) {
         a.href = '../trial.html?' + keep.toString();
+      });
+      document.querySelectorAll('a.kit-link').forEach(function (a) {
+        var u = new URL(a.href);
+        keep.forEach(function (v, k) { u.searchParams.set(k, v); });
+        a.href = u.toString();
       });
     }
   })();
