@@ -415,6 +415,17 @@
   "src": "media/gallery/lang-ko.mp4",
   "poster": "media/gallery/lang-ko.jpg"
  },
+ "lang-zh": {
+  "id": "lang-zh",
+  "group": "languages",
+  "label": "中文",
+  "gpu": "4gb",
+  "typed": "输入一个想法。 MoneyForge 帮你写稿、配图、配音。 用你的语言，在你自己的电脑上。",
+  "kind": "video",
+  "src": "media/gallery/lang-zh.mp4",
+  "poster": "media/gallery/lang-zh.jpg",
+  "audio": true
+ },
  "tpl-14": {
   "id": "tpl-14",
   "group": "video",
