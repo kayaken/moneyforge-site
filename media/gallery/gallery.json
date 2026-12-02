@@ -358,6 +358,17 @@
   "poster": "media/gallery/niche-survival.jpg",
   "audio": true
  },
+ "niche-confidence": {
+  "id": "niche-confidence",
+  "group": "shorts",
+  "label": "Quiet confidence",
+  "gpu": "4gb",
+  "typed": "You don't have to be the loudest person in the room. Listen first. Speak when it matters. People remember the calm voice.",
+  "kind": "video",
+  "src": "media/gallery/niche-confidence.mp4",
+  "poster": "media/gallery/niche-confidence.jpg",
+  "audio": true
+ },
  "mode-whiteboard": {
   "id": "mode-whiteboard",
   "group": "shorts",
