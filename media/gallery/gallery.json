@@ -281,6 +281,94 @@
   "poster": "media/gallery/niche-fable.jpg",
   "audio": true
  },
+ "niche-biblical": {
+  "id": "niche-biblical",
+  "group": "shorts",
+  "label": "Biblical",
+  "gpu": "4gb",
+  "typed": "A shepherd boy walked out to face a giant. No armor. Just a sling and five smooth stones. One stone was enough.",
+  "kind": "video",
+  "src": "media/gallery/niche-biblical.mp4",
+  "poster": "media/gallery/niche-biblical.jpg",
+  "audio": true
+ },
+ "niche-anime": {
+  "id": "niche-anime",
+  "group": "shorts",
+  "label": "Anime",
+  "gpu": "4gb",
+  "typed": "Every night, Hana left one light on at the old station. Tonight, a train that wasn't on any timetable pulled in. The doors opened, and someone called her name.",
+  "kind": "video",
+  "src": "media/gallery/niche-anime.mp4",
+  "poster": "media/gallery/niche-anime.jpg",
+  "audio": true
+ },
+ "niche-heists": {
+  "id": "niche-heists",
+  "group": "shorts",
+  "label": "Heists",
+  "gpu": "4gb",
+  "typed": "In 1911, the Mona Lisa vanished from the Louvre. The thief had worked there. He walked out with it under his smock. It was gone for more than two years.",
+  "kind": "video",
+  "src": "media/gallery/niche-heists.mp4",
+  "poster": "media/gallery/niche-heists.jpg",
+  "audio": true
+ },
+ "niche-school-gossip": {
+  "id": "niche-school-gossip",
+  "group": "shorts",
+  "label": "School gossip",
+  "gpu": "4gb",
+  "typed": "Everyone said the new kid got kicked out of three schools. Then he sat next to me and asked to borrow a pencil. Turns out he'd just moved three times.",
+  "kind": "video",
+  "src": "media/gallery/niche-school-gossip.mp4",
+  "poster": "media/gallery/niche-school-gossip.jpg",
+  "audio": true
+ },
+ "niche-kindness": {
+  "id": "niche-kindness",
+  "group": "shorts",
+  "label": "Acts of kindness",
+  "gpu": "4gb",
+  "typed": "Every morning, an old man paid for the coffee of the person behind him. Nobody knew his name. When he stopped coming, the whole cafe kept doing it for him.",
+  "kind": "video",
+  "src": "media/gallery/niche-kindness.mp4",
+  "poster": "media/gallery/niche-kindness.jpg",
+  "audio": true
+ },
+ "niche-finance": {
+  "id": "niche-finance",
+  "group": "shorts",
+  "label": "Money & finance",
+  "gpu": "4gb",
+  "typed": "The rule of 72: divide 72 by a yearly rate. You get roughly how many years money takes to double. At 6 percent, about 12. Small numbers, given time, get big.",
+  "kind": "video",
+  "src": "media/gallery/niche-finance.mp4",
+  "poster": "media/gallery/niche-finance.jpg",
+  "audio": true
+ },
+ "niche-survival": {
+  "id": "niche-survival",
+  "group": "shorts",
+  "label": "Power & survival",
+  "gpu": "4gb",
+  "typed": "In 1915, the ship Endurance was crushed by Antarctic ice. The crew lived on the ice for months. Every one of the 28 men came home.",
+  "kind": "video",
+  "src": "media/gallery/niche-survival.mp4",
+  "poster": "media/gallery/niche-survival.jpg",
+  "audio": true
+ },
+ "mode-whiteboard": {
+  "id": "mode-whiteboard",
+  "group": "shorts",
+  "label": "Whiteboard explainer",
+  "gpu": "4gb",
+  "typed": "Sunlight looks white, but it holds every color. Each raindrop bends that light and splits it apart. That's why rainbows show up when the sun is behind you.",
+  "kind": "video",
+  "src": "media/gallery/mode-whiteboard.mp4",
+  "poster": "media/gallery/mode-whiteboard.jpg",
+  "audio": true
+ },
  "caption-1": {
   "id": "caption-1",
   "group": "captions",
