@@ -223,7 +223,8 @@
   "typed": "The lighthouse had been empty for forty years. So who kept writing in the logbook? Last night, the light came back on.",
   "kind": "video",
   "src": "media/gallery/niche-scary.mp4",
-  "poster": "media/gallery/niche-scary.jpg"
+  "poster": "media/gallery/niche-scary.jpg",
+  "audio": true
  },
  "niche-history": {
   "id": "niche-history",
@@ -233,7 +234,8 @@
   "typed": "The Great Pyramid was the tallest building on Earth for almost four thousand years. Nothing built by people stood taller until the 1300s.",
   "kind": "video",
   "src": "media/gallery/niche-history.mp4",
-  "poster": "media/gallery/niche-history.jpg"
+  "poster": "media/gallery/niche-history.jpg",
+  "audio": true
  },
  "niche-motivation": {
   "id": "niche-motivation",
@@ -243,7 +245,8 @@
   "typed": "Nobody sees the mornings you show up. They only see the day it pays off. Show up anyway.",
   "kind": "video",
   "src": "media/gallery/niche-motivation.mp4",
-  "poster": "media/gallery/niche-motivation.jpg"
+  "poster": "media/gallery/niche-motivation.jpg",
+  "audio": true
  },
  "niche-mythology": {
   "id": "niche-mythology",
@@ -253,7 +256,8 @@
   "typed": "Icarus was told: not too low, not too high. He flew toward the sun anyway. The sea kept only his feathers.",
   "kind": "video",
   "src": "media/gallery/niche-mythology.mp4",
-  "poster": "media/gallery/niche-mythology.jpg"
+  "poster": "media/gallery/niche-mythology.jpg",
+  "audio": true
  },
  "niche-trivia": {
   "id": "niche-trivia",
@@ -263,7 +267,8 @@
   "typed": "An octopus has three hearts. And its blood is blue. Follow for one strange fact a day.",
   "kind": "video",
   "src": "media/gallery/niche-trivia.mp4",
-  "poster": "media/gallery/niche-trivia.jpg"
+  "poster": "media/gallery/niche-trivia.jpg",
+  "audio": true
  },
  "niche-fable": {
   "id": "niche-fable",
@@ -273,7 +278,8 @@
   "typed": "The hare laughed at the slow tortoise. Halfway there, the hare took a nap. Slow and steady still wins.",
   "kind": "video",
   "src": "media/gallery/niche-fable.mp4",
-  "poster": "media/gallery/niche-fable.jpg"
+  "poster": "media/gallery/niche-fable.jpg",
+  "audio": true
  },
  "caption-1": {
   "id": "caption-1",
@@ -283,7 +289,8 @@
   "typed": "Some stories are made for rainy nights. This one starts with a single line.",
   "kind": "video",
   "src": "media/gallery/caption-1.mp4",
-  "poster": "media/gallery/caption-1.jpg"
+  "poster": "media/gallery/caption-1.jpg",
+  "audio": true
  },
  "caption-2": {
   "id": "caption-2",
@@ -293,7 +300,8 @@
   "typed": "Some stories are made for rainy nights. This one starts with a single line.",
   "kind": "video",
   "src": "media/gallery/caption-2.mp4",
-  "poster": "media/gallery/caption-2.jpg"
+  "poster": "media/gallery/caption-2.jpg",
+  "audio": true
  },
  "caption-3": {
   "id": "caption-3",
@@ -303,7 +311,8 @@
   "typed": "Some stories are made for rainy nights. This one starts with a single line.",
   "kind": "video",
   "src": "media/gallery/caption-3.mp4",
-  "poster": "media/gallery/caption-3.jpg"
+  "poster": "media/gallery/caption-3.jpg",
+  "audio": true
  },
  "caption-4": {
   "id": "caption-4",
@@ -313,7 +322,8 @@
   "typed": "Some stories are made for rainy nights. This one starts with a single line.",
   "kind": "video",
   "src": "media/gallery/caption-4.mp4",
-  "poster": "media/gallery/caption-4.jpg"
+  "poster": "media/gallery/caption-4.jpg",
+  "audio": true
  },
  "caption-5": {
   "id": "caption-5",
@@ -323,7 +333,8 @@
   "typed": "Some stories are made for rainy nights. This one starts with a single line.",
   "kind": "video",
   "src": "media/gallery/caption-5.mp4",
-  "poster": "media/gallery/caption-5.jpg"
+  "poster": "media/gallery/caption-5.jpg",
+  "audio": true
  },
  "caption-6": {
   "id": "caption-6",
@@ -333,7 +344,8 @@
   "typed": "Some stories are made for rainy nights. This one starts with a single line.",
   "kind": "video",
   "src": "media/gallery/caption-6.mp4",
-  "poster": "media/gallery/caption-6.jpg"
+  "poster": "media/gallery/caption-6.jpg",
+  "audio": true
  },
  "caption-7": {
   "id": "caption-7",
@@ -343,7 +355,8 @@
   "typed": "Some stories are made for rainy nights. This one starts with a single line.",
   "kind": "video",
   "src": "media/gallery/caption-7.mp4",
-  "poster": "media/gallery/caption-7.jpg"
+  "poster": "media/gallery/caption-7.jpg",
+  "audio": true
  },
  "lang-en": {
   "id": "lang-en",
@@ -353,7 +366,8 @@
   "typed": "Type one idea. MoneyForge writes it, draws it and reads it aloud. In your language, on your own PC.",
   "kind": "video",
   "src": "media/gallery/lang-en.mp4",
-  "poster": "media/gallery/lang-en.jpg"
+  "poster": "media/gallery/lang-en.jpg",
+  "audio": true
  },
  "lang-es": {
   "id": "lang-es",
@@ -363,7 +377,8 @@
   "typed": "Escribe una idea. MoneyForge la escribe, la ilustra y la narra. En tu idioma, en tu propio PC.",
   "kind": "video",
   "src": "media/gallery/lang-es.mp4",
-  "poster": "media/gallery/lang-es.jpg"
+  "poster": "media/gallery/lang-es.jpg",
+  "audio": true
  },
  "lang-pt": {
   "id": "lang-pt",
@@ -373,7 +388,8 @@
   "typed": "Digite uma ideia. O MoneyForge escreve, ilustra e narra. No seu idioma, no seu próprio PC.",
   "kind": "video",
   "src": "media/gallery/lang-pt.mp4",
-  "poster": "media/gallery/lang-pt.jpg"
+  "poster": "media/gallery/lang-pt.jpg",
+  "audio": true
  },
  "lang-fr": {
   "id": "lang-fr",
@@ -383,7 +399,8 @@
   "typed": "Tapez une idée. MoneyForge l'écrit, l'illustre et la raconte. Dans votre langue, sur votre propre PC.",
   "kind": "video",
   "src": "media/gallery/lang-fr.mp4",
-  "poster": "media/gallery/lang-fr.jpg"
+  "poster": "media/gallery/lang-fr.jpg",
+  "audio": true
  },
  "lang-de": {
   "id": "lang-de",
@@ -393,7 +410,8 @@
   "typed": "Tippe eine Idee ein. Die App schreibt, illustriert und erzählt sie. In deiner Sprache, auf deinem eigenen PC.",
   "kind": "video",
   "src": "media/gallery/lang-de.mp4",
-  "poster": "media/gallery/lang-de.jpg"
+  "poster": "media/gallery/lang-de.jpg",
+  "audio": true
  },
  "lang-ja": {
   "id": "lang-ja",
@@ -403,7 +421,8 @@
   "typed": "アイデアをひとつ入力。 MoneyForgeが書いて、描いて、読み上げます。 あなたの言語で、あなたのPCで。",
   "kind": "video",
   "src": "media/gallery/lang-ja.mp4",
-  "poster": "media/gallery/lang-ja.jpg"
+  "poster": "media/gallery/lang-ja.jpg",
+  "audio": true
  },
  "lang-ko": {
   "id": "lang-ko",
@@ -413,7 +432,8 @@
   "typed": "아이디어 하나를 입력하세요. MoneyForge가 쓰고, 그리고, 읽어 줍니다. 당신의 언어로, 당신의 PC에서.",
   "kind": "video",
   "src": "media/gallery/lang-ko.mp4",
-  "poster": "media/gallery/lang-ko.jpg"
+  "poster": "media/gallery/lang-ko.jpg",
+  "audio": true
  },
  "lang-zh": {
   "id": "lang-zh",
