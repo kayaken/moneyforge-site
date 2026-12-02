@@ -380,6 +380,28 @@
   "poster": "media/gallery/mode-whiteboard.jpg",
   "audio": true
  },
+ "mode-talking-object": {
+  "id": "mode-talking-object",
+  "group": "shorts",
+  "label": "Talking object",
+  "gpu": "12gb",
+  "typed": "Hi. I'm your coffee mug. You fill me up every morning and never say thank you. Same time tomorrow?",
+  "kind": "video",
+  "src": "media/gallery/mode-talking-object.mp4",
+  "poster": "media/gallery/mode-talking-object.jpg",
+  "audio": true
+ },
+ "mode-background": {
+  "id": "mode-background",
+  "group": "shorts",
+  "label": "Background video",
+  "gpu": "12gb",
+  "typed": "The ocean makes more than half the oxygen we breathe. Most of it comes from tiny drifting plants called phytoplankton. Every second breath you take, thank the sea.",
+  "kind": "video",
+  "src": "media/gallery/mode-background.mp4",
+  "poster": "media/gallery/mode-background.jpg",
+  "audio": true
+ },
  "caption-1": {
   "id": "caption-1",
   "group": "captions",
