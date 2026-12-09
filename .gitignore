@@ -1,0 +1,14 @@
+# Never publish these (this repo is served as-is by GitHub Pages)
+.env
+.env.*
+*.local.*
+AI_HANDOVER.md
+.claude/settings.local.json
+.serena/
+# OS / editor clutter
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+*.tmp
+*.bak
