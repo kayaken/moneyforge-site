@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Finishing your login — MoneyForge</title>
+<link rel="icon" href="/media/favicon/favicon.ico" sizes="any">
+<style>
+  :root { --bg: #F5F1EA; --surface: #EBE4D8; --border: #D2C6B0; --accent: #C15F26; --text: #211A14; --text-dim: #5C5044; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15100D; --surface: #1F1812; --border: #3A2E22; --accent: #E2793A; --text: #F2EAE0; --text-dim: #B8AC9E; }
+  }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 12vh max(5vw, 16px) 8vh; }
+  h1 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 .75rem; }
+  p { margin: 0 0 1rem; color: var(--text-dim); }
+  .box { background: var(--surface); border: 1px solid var(--border); padding: 1rem 1.25rem; }
+  a.btn { display: inline-block; background: var(--accent); color: #fff; padding: .6rem 1rem; text-decoration: none; font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Finishing your login…</h1>
+  <p id="msg">Sending you back to MoneyForge on this computer.</p>
+  <div id="fail" class="box" hidden>
+    <p id="why"></p>
+    <p>MoneyForge runs on your own computer. If you started this login from MoneyForge, close this tab, open MoneyForge, and press Connect again.</p>
+  </div>
+  <div id="manual" class="box" hidden>
+    <p>If nothing happens, MoneyForge may not be running on this computer. Start it, then press this button:</p>
+    <a id="go" class="btn" href="#">Continue to MoneyForge</a>
+  </div>
+  <p style="font-size:.85rem">This page only passes your login on to your own computer. It stores nothing and sends nothing to us.</p>
+</main>
+<script>
+(function () {
+  // The state value is made by MoneyForge: mf.<platform>.<l|i>.<port>.<random>.
+  // Only this exact shape is accepted, and the only place it can send the browser is a
+  // loopback address with a fixed path, so this page cannot be used as an open redirect.
+  var STATE = /^mf\.(facebook|threads)\.([li])\.(\d{2,5})\.[A-Za-z0-9_-]{16,}$/;
+  var q = new URLSearchParams(location.search);
+  var state = q.get("state") || "";
+  var m = STATE.exec(state);
+  function fail(text) {
+    document.getElementById("msg").hidden = true;
+    document.getElementById("why").textContent = text;
+    document.getElementById("fail").hidden = false;
+  }
+  if (!m) { fail("This login link isn't one MoneyForge made, so it was not passed on."); return; }
+  var port = parseInt(m[3], 10);
+  if (port < 1024 || port > 65535) { fail("This login link has an invalid address, so it was not passed on."); return; }
+  var host = m[2] === "i" ? "127.0.0.1" : "localhost";
+  var keep = ["code", "state", "error", "error_reason", "error_description", "error_code", "error_message"];
+  var out = new URLSearchParams();
+  keep.forEach(function (k) { if (q.has(k)) out.set(k, q.get(k)); });
+  var target = "http://" + host + ":" + port + "/oauth/" + m[1] + "/callback?" + out.toString();
+  var go = document.getElementById("go");
+  go.href = target;
+  document.getElementById("manual").hidden = false;
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
