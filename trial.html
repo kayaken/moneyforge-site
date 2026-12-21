@@ -97,6 +97,7 @@
   .see-all:hover { text-decoration: underline; }
   .showcase figcaption { font-size: 13px; color: var(--text-faint); margin-top: 6px; }
   @media (max-width: 720px) { .hero { grid-template-columns: 1fr; gap: 24px; } .showcase { max-width: 240px; } }
+  .notice { font-size: 16px; color: var(--text); margin: 14px 0 0; max-width: 560px; }
   .phone-note { display: none; }
   @media (max-width: 720px), (pointer: coarse) { .phone-note { display: block; margin-top: 10px; } }
   .cta-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
@@ -132,6 +133,8 @@
           <span class="small">Enter your email on the next page and the download link is sent to you.</span>
         </div>
         <p class="small phone-note">On your phone? Claim it now: the link waits in your inbox for your Windows PC.</p>
+        <p class="small"><strong>What happens after you click:</strong> (1) Gumroad, a different site, asks for your email so it can send the download link. (2) The link arrives by email; check your spam folder. (3) Download the installer (about 310 MB) and run it. (4) On first run MoneyForge downloads its models: about 21 GB for images, plus about 64 GB more for video on 12 GB cards. (5) Make your first image or reel.</p>
+        <p class="notice"><strong>Windows may show a blue "Windows protected your PC" screen.</strong> The installer is not code-signed yet, so Windows does not recognise the publisher. Click <em>More info</em>, then <em>Run anyway</em>. If you would rather not, skip the install: the trial is optional.</p>
       </div>
       <figure class="showcase" aria-label="Examples made with MoneyForge">
         <div class="frame">

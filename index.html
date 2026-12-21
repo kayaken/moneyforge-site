@@ -193,7 +193,7 @@
     font-family: 'Plex Mono', monospace; letter-spacing: 0.02em;
   }
   .navlinks a:hover { color: var(--accent); }
-  @media (max-width: 640px) { .navlinks .hide-sm { display: none; } }
+  @media (max-width: 640px) { .navlinks .hide-sm { display: none; } .navlinks { gap: 12px; } .nav .wrap { gap: 16px; } .navlinks a { white-space: nowrap; } .navlinks .theme-toggle { display: none; } }
 
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
@@ -207,7 +207,7 @@
   :root[data-theme="light"] .btn, .btn { color: #100C09; }
 
   /* ── Hero ───────────────────────────────────────────────────────────── */
-  .hero { position: relative; overflow: hidden; padding: 120px 0 100px; }
+  .hero { position: relative; overflow: hidden; padding: 96px 0 80px; background: var(--hero-bg); }
   /* Looping hero video (Tier 2a, product+design audit 2026-07-18) — a real
      MoneyForge-generated reel, "proof, not decoration." Layering, bottom
      to top: video (0) → hero-glow (1, reads on top of the footage) →
@@ -235,18 +235,31 @@
     .hero-glow { animation: pulse 7s ease-in-out infinite; }
   }
   @keyframes pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-  .hero-inner { position: relative; z-index: 3; text-align: center; }
+  .hero-inner { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 56px; align-items: center; text-align: left; }
+  .hero-copy { min-width: 0; }
+  .hero-reel { margin: 0; width: 270px; }
+  .hero-reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--hero-edge); background: var(--hero-bg); }
+  .hero-reel figcaption { margin-top: 8px; font-family: 'Plex Mono', monospace; font-size: 12px; color: var(--hero-ink); opacity: 0.7; }
+  .hero-link { color: var(--hero-ink); font-family: 'Plex Mono', monospace; font-size: 14px; padding: 10px 4px; text-decoration: underline; text-underline-offset: 4px; }
+  .hero-link:hover { color: var(--accent); }
+  .hero-note { max-width: 560px; margin: 22px 0 0; font-size: 14px; color: var(--hero-ink); opacity: 0.75; }
+  .hero-note a { color: var(--hero-ink); }
+  @media (max-width: 800px) {
+    .hero { padding: 40px 0 48px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+    .hero-reel { width: min(62vw, 240px); justify-self: center; }
+  }
   /* Hero text sits over a fixed dark photo backdrop (not the page --bg),
      regardless of site theme — so it needs its own fixed light ink color
      rather than inheriting --text, which flips to near-black in light
      theme and becomes unreadable against the dark leather photo. */
-  .hero { --hero-ink: #F2EAE0; }
-  .hero h1 { font-size: clamp(44px, 8vw, 92px); margin: 22px 0 26px; color: var(--hero-ink); }
+  .hero { --hero-ink: #F2EAE0; --hero-bg: #15100D; --hero-edge: #3A2E22; }
+  .hero h1 { font-size: clamp(36px, 6vw, 72px); margin: 18px 0 20px; color: var(--hero-ink); }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p.lede {
-    max-width: 620px; margin: 0 auto 40px; font-size: 19px; color: var(--hero-ink); opacity: 0.85;
+    max-width: 560px; margin: 0 0 28px; font-size: 19px; color: var(--hero-ink); opacity: 0.85;
   }
-  .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-ctas { display: flex; gap: 16px; justify-content: flex-start; align-items: center; flex-wrap: wrap; }
   .btn-ghost {
     display: inline-flex; align-items: center; gap: 10px;
     border: 1px solid var(--border); color: var(--text);
@@ -379,27 +392,25 @@
 
 <main>
   <section class="hero">
-    <video class="hero-video" id="heroVideo" muted loop playsinline
-           poster="media/hero-poster.jpg" aria-hidden="true">
-      <source src="media/hero-loop.mp4" type="video/mp4">
-    </video>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <span class="eyebrow">LOCAL AI CONTENT FOUNDRY</span>
-      <h1 class="display">MoneyForge: Own the forge.<br><em>Skip the meter.</em></h1>
-      <p class="lede">MoneyForge is a local AI app that generates images, video, movies, music videos, and narrated shorts on your own NVIDIA graphics card. Post to YouTube in one click; posting to Facebook, Instagram, Threads, and TikTok is coming soon, and until then you download the video and upload it in that app. $49 Early Access — no credits, no monthly cap, no per-generation meter, ever.</p>
-      <div class="hero-ctas">
-        <a class="btn" href="trial.html">Try free for 7 days →</a>
-        <a class="btn-ghost" href="styles.html">See every style</a>
-        <a class="btn-ghost" href="#pricing">See pricing</a>
-        <a class="btn-ghost" href="#requirements">Check your GPU</a>
+      <div class="hero-copy">
+        <span class="eyebrow">LOCAL AI VIDEO MAKER FOR WINDOWS + NVIDIA</span>
+        <h1 class="display">A narrated short,<br><em>made on your own PC.</em></h1>
+        <p class="lede">Type an idea and get a captioned short video. No credits, no monthly cap. $49 Early Access, free 7-day trial.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="trial.html">Try it free for 7 days →</a>
+          <a class="hero-link" href="#pricing">See pricing</a>
+        </div>
+        <p class="hero-note">Needs a Windows PC with an NVIDIA graphics card (<a href="#requirements">check yours</a>). A 5-scene reel took about 3 minutes on a 4 GB laptop (one measured run).</p>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><div class="n mono">0</div><div class="l">Generation credits</div></div>
-        <div class="hero-stat"><div class="n mono">100%</div><div class="l">Made on your PC</div></div>
-        <div class="hero-stat"><div class="n mono">$0</div><div class="l">Generation cost</div></div>
-      </div>
+      <figure class="hero-reel">
+        <video id="heroReel" muted loop playsinline preload="metadata" poster="media/trial-reel.jpg" aria-label="A short video made with MoneyForge">
+          <source src="media/trial-reel.mp4" type="video/mp4">
+        </video>
+        <figcaption>A real short made with MoneyForge (silent preview).</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -431,7 +442,7 @@
         <div class="cmp-cell mf"><div class="who">MoneyForge Personal</div><div class="price mono">$49<small>once, Early Access, uncapped</small></div></div>
         <div class="cmp-cell mf"><div class="who">MoneyForge Pro</div><div class="price mono">$99<small>once, Early Access, uncapped</small></div></div>
       </div>
-      <p class="section-lede" style="margin-top:24px">Entry price across faceless-reel tools, AI video generators, and content-repurposing platforms, current as of this year. Every one of them meters usage because they pay cloud inference cost per generation. MoneyForge runs on your GPU — there's no meter to build, at either tier.</p>
+      <p class="section-lede" style="margin-top:24px">Entry price across faceless-reel tools, AI video generators, and content-repurposing platforms, prices checked 29 November 2026 (sources on the comparison pages). Every one of them meters usage because they pay cloud inference cost per generation. MoneyForge runs on your GPU — there's no meter to build, at either tier.</p>
     </div>
   </section>
 
@@ -448,7 +459,7 @@
             <li>Every media type: images, video, movies, music videos, faceless reels</li>
             <li>No generation caps, no credits, ever — standard-resolution output</li>
             <li>Free built-in narration voices; voice cloning with your own ElevenLabs account</li>
-            <li>One-click posting to YouTube; Facebook, Instagram, Threads and TikTok coming soon</li>
+            <li>One-click posting to YouTube; Facebook, Instagram, Threads and TikTok as each platform approves</li>
             <li>Auto-scheduler that makes new reels on a cadence and posts them to YouTube</li>
             <li>Runs entirely on your own machine — nothing you generate leaves it unless you post it</li>
           </ul>
@@ -514,7 +525,7 @@
       </details>
       <details class="faq">
         <summary>What happens after I install it?</summary>
-        <p>MoneyForge sets itself up. On first run it downloads the generation engine and the models it needs (about 21GB, plus about 64GB of video models on 12GB cards) and shows the progress, speed and time left. No account, API key, or manual file-hunting required.</p>
+        <p>MoneyForge sets itself up. On first run it downloads the generation engine and the models it needs (about 21GB, plus about 64GB of video models on 12GB cards) and shows the progress, speed and time left. No API key or manual file-hunting is needed. (The free trial itself asks for your email on Gumroad.)</p>
       </details>
       <details class="faq">
         <summary>Can I clone my own voice for narration?</summary>
@@ -526,7 +537,7 @@
       </details>
       <details class="faq">
         <summary>Does posting to any platform cost extra?</summary>
-        <p>No. Posting to YouTube, Pinterest, Facebook, Instagram, Threads, and TikTok costs nothing extra. X, once it's supported, will bill a small per-post fee (about $0.01) directly to your own X developer account — that's X's charge, not ours.</p>
+        <p>Posting to YouTube costs nothing extra. The other platforms are not live yet (Pinterest is a limited preview), and we will state what each one costs, if anything, before it switches on.</p>
       </details>
     </div>
   </section>
@@ -572,7 +583,7 @@
   // preference. Reduced-motion users see the static `poster` frame — the
   // correct behavior, not a degraded one.
   (function () {
-    var video = document.getElementById('heroVideo');
+    var video = document.getElementById('heroReel');
     if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       video.play().catch(function () { /* autoplay-policy rejection — poster stays visible, non-fatal */ });
     }
