@@ -237,9 +237,10 @@
   @keyframes pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
   .hero-inner { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 56px; align-items: center; text-align: left; }
   .hero-copy { min-width: 0; }
-  .hero-reel { margin: 0; width: 270px; }
-  .hero-reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--hero-edge); background: var(--hero-bg); }
-  .hero-reel figcaption { margin-top: 8px; font-family: 'Plex Mono', monospace; font-size: 12px; color: var(--hero-ink); opacity: 0.7; }
+  .reels { display: flex; gap: 14px; }
+  .reel3 { margin: 0; width: 168px; }
+  .reel3 video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--hero-edge); background: var(--hero-bg); }
+  .reel3 figcaption { margin-top: 8px; font-family: 'Plex Mono', monospace; font-size: 12px; color: var(--hero-ink); opacity: 0.75; }
   .hero-link { color: var(--hero-ink); font-family: 'Plex Mono', monospace; font-size: 14px; padding: 10px 4px; text-decoration: underline; text-underline-offset: 4px; }
   .hero-link:hover { color: var(--accent); }
   .hero-note { max-width: 560px; margin: 22px 0 0; font-size: 14px; color: var(--hero-ink); opacity: 0.75; }
@@ -247,14 +248,15 @@
   @media (max-width: 800px) {
     .hero { padding: 40px 0 48px; }
     .hero-inner { grid-template-columns: 1fr; gap: 28px; }
-    .hero-reel { width: min(62vw, 240px); justify-self: center; }
+    .reels { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .reel3 { flex: 0 0 150px; scroll-snap-align: start; }
   }
   /* Hero text sits over a fixed dark photo backdrop (not the page --bg),
      regardless of site theme — so it needs its own fixed light ink color
      rather than inheriting --text, which flips to near-black in light
      theme and becomes unreadable against the dark leather photo. */
   .hero { --hero-ink: #F2EAE0; --hero-bg: #15100D; --hero-edge: #3A2E22; }
-  .hero h1 { font-size: clamp(36px, 6vw, 72px); margin: 18px 0 20px; color: var(--hero-ink); }
+  .hero h1 { font-size: clamp(32px, 3.8vw, 48px); margin: 18px 0 20px; color: var(--hero-ink); }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p.lede {
     max-width: 560px; margin: 0 0 28px; font-size: 19px; color: var(--hero-ink); opacity: 0.85;
@@ -405,12 +407,7 @@
         </div>
         <p class="hero-note">Needs a Windows PC with an NVIDIA graphics card (<a href="#requirements">check yours</a>). A 5-scene reel took about 3 minutes on a 4 GB laptop (one measured run).</p>
       </div>
-      <figure class="hero-reel">
-        <video id="heroReel" muted loop playsinline preload="metadata" poster="media/trial-reel.jpg" aria-label="A short video made with MoneyForge">
-          <source src="media/trial-reel.mp4" type="video/mp4">
-        </video>
-        <figcaption>A real short made with MoneyForge (silent preview).</figcaption>
-      </figure>
+      <div class="reels"><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/chart-race.jpg" aria-label="Data race, drawn in code"><source src="media/hero/chart-race.mp4" type="video/mp4"></video><figcaption>Data race, drawn in code</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/whiteboard.jpg" aria-label="Whiteboard explainer"><source src="media/hero/whiteboard.mp4" type="video/mp4"></video><figcaption>Whiteboard explainer</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/reel.jpg" aria-label="Narrated reel"><source src="media/hero/reel.mp4" type="video/mp4"></video><figcaption>Narrated reel</figcaption></figure></div>
     </div>
   </section>
 
@@ -583,9 +580,11 @@
   // preference. Reduced-motion users see the static `poster` frame — the
   // correct behavior, not a degraded one.
   (function () {
-    var video = document.getElementById('heroReel');
-    if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.play().catch(function () { /* autoplay-policy rejection — poster stays visible, non-fatal */ });
+    
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reel3 video').forEach(function (video) {
+        video.play().catch(function () { /* autoplay-policy rejection: poster stays visible, non-fatal */ });
+      });
     }
   })();
 </script>
