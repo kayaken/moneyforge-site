@@ -96,6 +96,7 @@
   .see-all:hover { text-decoration: underline; }
   .showcase figcaption { font-size: 13px; color: var(--text-faint); margin-top: 6px; }
   @media (max-width: 720px) { .hero { grid-template-columns: 1fr; gap: 24px; } .showcase { max-width: 240px; } }
+  .notice { font-size: 16px; color: var(--text); margin: 14px 0 0; max-width: 560px; }
   .phone-note { display: none; }
   @media (max-width: 720px), (pointer: coarse) { .phone-note { display: block; margin-top: 10px; } }
   .cta-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
@@ -138,6 +139,8 @@
           <span class="small">次のページ（英語）で価格を 0 のままメールアドレスを入力すると、ダウンロードリンクが届きます。</span>
         </div>
         <p class="small phone-note">スマホからですか？ 今すぐ申し込めば、リンクがメールに届くので Windows PC で開けます。</p>
+        <p class="small"><strong>クリックしたあとの流れ:</strong> (1) 別サイトの Gumroad がダウンロードリンクを送るためにメールアドレスを求めます。(2) リンクがメールで届きます（迷惑メールフォルダも確認してください）。(3) インストーラー（約 310 MB）をダウンロードして実行します。(4) 初回起動時に MoneyForge がモデルをダウンロードします: 画像用に約 21 GB、12 GB のカードでは動画用にさらに約 64 GB。(5) 最初の画像またはリールを作ります。</p>
+        <p class="notice"><strong>Windows に青い「Windows によって PC が保護されました」画面が出ることがあります。</strong>インストーラーはまだコード署名されていないため、Windows が発行元を認識できません。<em>詳細情報</em>をクリックして<em>実行</em>を選んでください。気が進まない場合はインストールしなくて大丈夫です。体験は任意です。</p>
       </div>
       <figure class="showcase" aria-label="MoneyForge で作った例">
         <div class="frame">
