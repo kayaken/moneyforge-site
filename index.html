@@ -625,7 +625,7 @@
         if (on) { lead.currentTime = 0; }
         lead.play().catch(function () { /* blocked: leave the chip as it was */ });
         chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-        chip.textContent = on ? 'Sound on (tap to mute)' : 'Tap for sound';
+        chip.textContent = on ? 'Sound on' : 'Tap for sound';
       });
     }
   })();
