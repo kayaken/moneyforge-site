@@ -187,13 +187,16 @@
     font-size: 20px; letter-spacing: 0.02em;
   }
   .wordmark b { color: var(--accent); }
-  .navlinks { display: flex; gap: 28px; align-items: center; }
+  .navlinks { display: flex; gap: 22px; align-items: center; }
   .navlinks a {
     text-decoration: none; font-size: 14px; color: var(--text-dim);
     font-family: 'Plex Mono', monospace; letter-spacing: 0.02em;
   }
   .navlinks a:hover { color: var(--accent); }
-  @media (max-width: 640px) { .navlinks .hide-sm { display: none; } .navlinks { gap: 12px; } .nav .wrap { gap: 16px; } .navlinks a { white-space: nowrap; } .navlinks .theme-toggle { display: none; } }
+  .navlinks a.nav-cta { color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; }
+  .navlinks a.nav-cta:hover { background: var(--accent); color: #100C09; }
+  @media (max-width: 380px) { .navlinks a[href="styles.html"] { display: none; } }
+  @media (max-width: 640px) { .navlinks .hide-sm { display: none; } .navlinks { gap: 8px; } .navlinks a.nav-cta { padding: 4px 8px; } .nav .wrap { gap: 16px; } .navlinks a { white-space: nowrap; } .navlinks .theme-toggle { display: none; } }
 
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
@@ -207,7 +210,7 @@
   :root[data-theme="light"] .btn, .btn { color: #100C09; }
 
   /* ── Hero ───────────────────────────────────────────────────────────── */
-  .hero { position: relative; overflow: hidden; padding: 96px 0 80px; background: var(--hero-bg); }
+  .hero { position: relative; overflow: hidden; padding: 64px 0 64px; background: var(--hero-bg); }
   /* Looping hero video (Tier 2a, product+design audit 2026-07-18) — a real
      MoneyForge-generated reel, "proof, not decoration." Layering, bottom
      to top: video (0) → hero-glow (1, reads on top of the footage) →
@@ -238,25 +241,28 @@
   .hero-inner { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 56px; align-items: center; text-align: left; }
   .hero-copy { min-width: 0; }
   .reels { display: flex; gap: 14px; }
-  .reel3 { margin: 0; width: 168px; }
+  .reel3 { margin: 0; width: 112px; }
+  .reel3:first-child { width: 250px; }
+  .reels { align-items: flex-start; }
   .reel3 video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--hero-edge); background: var(--hero-bg); }
-  .reel3 figcaption { margin-top: 8px; font-family: 'Plex Mono', monospace; font-size: 12px; color: var(--hero-ink); opacity: 0.75; }
+  .reel3 figcaption { margin-top: 8px; font-family: 'Plex Mono', monospace; font-size: 13px; color: var(--hero-ink); opacity: 0.9; line-height: 1.35; }
   .hero-link { color: var(--hero-ink); font-family: 'Plex Mono', monospace; font-size: 14px; padding: 10px 4px; text-decoration: underline; text-underline-offset: 4px; }
   .hero-link:hover { color: var(--accent); }
   .hero-note { max-width: 560px; margin: 22px 0 0; font-size: 14px; color: var(--hero-ink); opacity: 0.75; }
   .hero-note a { color: var(--hero-ink); }
   @media (max-width: 800px) {
-    .hero { padding: 40px 0 48px; }
+    .hero { padding: 32px 0 44px; }
     .hero-inner { grid-template-columns: 1fr; gap: 28px; }
     .reels { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-    .reel3 { flex: 0 0 150px; scroll-snap-align: start; }
+    .reel3, .reel3:first-child { flex: 0 0 150px; scroll-snap-align: start; }
+    .reel3:first-child { flex-basis: 190px; }
   }
   /* Hero text sits over a fixed dark photo backdrop (not the page --bg),
      regardless of site theme — so it needs its own fixed light ink color
      rather than inheriting --text, which flips to near-black in light
      theme and becomes unreadable against the dark leather photo. */
   .hero { --hero-ink: #F2EAE0; --hero-bg: #15100D; --hero-edge: #3A2E22; }
-  .hero h1 { font-size: clamp(32px, 3.8vw, 48px); margin: 18px 0 20px; color: var(--hero-ink); }
+  .hero h1 { font-size: clamp(32px, 3.8vw, 48px); margin: 18px 0 20px; color: var(--hero-ink); text-wrap: balance; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p.lede {
     max-width: 560px; margin: 0 0 28px; font-size: 19px; color: var(--hero-ink); opacity: 0.85;
@@ -359,7 +365,7 @@
   /* ── Footer ─────────────────────────────────────────────────────────── */
   footer { border-top: 1px solid var(--border); padding: 48px 0; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  footer .flinks { display: flex; gap: 24px; }
+  footer .flinks { display: flex; gap: 12px 24px; flex-wrap: wrap; }
   footer a { text-decoration: none; color: var(--text-faint); font-size: 13.5px; font-family: 'Plex Mono', monospace; }
   footer a:hover { color: var(--accent); }
   footer .copy { font-size: 13px; color: var(--text-faint); font-family: 'Plex Mono', monospace; }
@@ -381,7 +387,7 @@
       <a href="#features" class="hide-sm">Features</a>
       <a href="styles.html">Styles</a>
       <a href="#pricing" class="hide-sm">Pricing</a>
-      <a href="trial.html">Free trial</a>
+      <a href="trial.html" class="nav-cta">Free trial</a>
       <a href="#requirements" class="hide-sm">Requirements</a>
       <a href="#faq" class="hide-sm">FAQ</a>
       <a href="guide/" class="hide-sm">Guide</a>
@@ -398,16 +404,16 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">LOCAL AI VIDEO MAKER FOR WINDOWS + NVIDIA</span>
+        <span class="eyebrow">LOCAL VIDEO MAKER · WINDOWS + NVIDIA</span>
         <h1 class="display">A narrated short,<br><em>made on your own PC.</em></h1>
         <p class="lede">Type an idea and get a captioned short video. No credits, no monthly cap. $49 Early Access, free 7-day trial.</p>
         <div class="hero-ctas">
-          <a class="btn" href="trial.html">Try it free for 7 days →</a>
+          <a class="btn" href="trial.html">Try free for 7 days →</a>
           <a class="hero-link" href="#pricing">See pricing</a>
         </div>
-        <p class="hero-note">Needs a Windows PC with an NVIDIA graphics card (<a href="#requirements">check yours</a>). A 5-scene reel took about 3 minutes on a 4 GB laptop (one measured run).</p>
+        <p class="hero-note">Needs Windows + an NVIDIA graphics card (<a href="#requirements">check yours</a>). A 5-scene reel took about 3 minutes on a 4 GB laptop (one measured run).</p>
       </div>
-      <div class="reels"><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/chart-race.jpg" aria-label="Data race, drawn in code"><source src="media/hero/chart-race.mp4" type="video/mp4"></video><figcaption>Data race, drawn in code</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/whiteboard.jpg" aria-label="Whiteboard explainer"><source src="media/hero/whiteboard.mp4" type="video/mp4"></video><figcaption>Whiteboard explainer</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/reel.jpg" aria-label="Narrated reel"><source src="media/hero/reel.mp4" type="video/mp4"></video><figcaption>Narrated reel</figcaption></figure></div>
+      <div class="reels"><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/chart-race.jpg" aria-label="Data race, drawn in code"><source src="media/hero/chart-race.mp4" type="video/mp4"></video><figcaption>A sourced chart, drawn in code</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/whiteboard.jpg" aria-label="Whiteboard explainer"><source src="media/hero/whiteboard.mp4" type="video/mp4"></video><figcaption>Whiteboard explainer</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/reel.jpg" aria-label="Narrated reel"><source src="media/hero/reel.mp4" type="video/mp4"></video><figcaption>Narrated reel</figcaption></figure></div>
     </div>
   </section>
 
