@@ -186,7 +186,7 @@
     font-size: 20px; letter-spacing: 0.02em;
   }
   .wordmark b { color: var(--accent); }
-  .navlinks { display: flex; gap: 28px; align-items: center; }
+  .navlinks { display: flex; gap: 22px; align-items: center; }
   .navlinks a {
     text-decoration: none; font-size: 14px; color: var(--text-dim);
     font-family: 'Plex Mono', "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace; letter-spacing: 0.02em;
@@ -195,7 +195,10 @@
   .navlinks a, .theme-toggle { white-space: nowrap; }
   .navlinks { gap: 20px; margin-left: 28px; }
   @media (max-width: 1180px) { .navlinks .hide-sm { display: none; } }
-  @media (max-width: 640px) { .navlinks .hide-sm { display: none; } }
+  .navlinks a.nav-cta { color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; }
+  .navlinks a.nav-cta:hover { background: var(--accent); color: #100C09; }
+  @media (max-width: 400px) { .navlinks a[href="styles.html"] { display: none; } }
+  @media (max-width: 640px) { .navlinks .hide-sm { display: none; } .navlinks { gap: 8px; } .navlinks a.nav-cta { padding: 4px 8px; } .nav .wrap { gap: 16px; } .navlinks a { white-space: nowrap; } .navlinks .theme-toggle { display: none; } }
 
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
@@ -209,7 +212,7 @@
   :root[data-theme="light"] .btn, .btn { color: #100C09; }
 
   /* ── Hero ───────────────────────────────────────────────────────────── */
-  .hero { position: relative; overflow: hidden; padding: 120px 0 100px; }
+  .hero { position: relative; overflow: hidden; padding: 64px 0 64px; background: var(--hero-bg); }
   /* Looping hero video (Tier 2a, product+design audit 2026-07-18) — a real
      MoneyForge-generated reel, "proof, not decoration." Layering, bottom
      to top: video (0) → hero-glow (1, reads on top of the footage) →
@@ -237,18 +240,41 @@
     .hero-glow { animation: pulse 7s ease-in-out infinite; }
   }
   @keyframes pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-  .hero-inner { position: relative; z-index: 3; text-align: center; }
+  .hero-inner { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1fr) 534px; gap: 40px; align-items: center; text-align: left; }
+  .hero-copy { min-width: 0; }
+  /* One rail of identical 9:16 tiles (same width, same height, same one-line caption), so nothing misaligns. */
+  .rail { min-width: 0; }
+  .rail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 10px; font-family: 'Plex Mono', "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--hero-ink); opacity: 0.9; }
+  .rail-nav { display: inline-flex; gap: 6px; }
+  .rail-btn { width: 32px; height: 28px; padding: 0; font: inherit; font-size: 14px; line-height: 1; color: var(--hero-ink); background: transparent; border: 1px solid rgba(242,234,224,0.4); cursor: pointer; }
+  .rail-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .reels { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+  .reel3 { margin: 0; flex: 0 0 158px; width: 158px; scroll-snap-align: start; position: relative; }
+  .sound-chip { position: absolute; top: 10px; left: 10px; z-index: 4; font-family: 'Plex Mono', "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--hero-ink); background: var(--hero-bg); border: 1px solid var(--accent); padding: 6px 10px; cursor: pointer; }
+  .sound-chip:hover, .sound-chip[aria-pressed="true"] { background: var(--accent); color: #100C09; }
+  .reel3 video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--hero-edge); background: var(--hero-bg); }
+  .reel3 figcaption { margin-top: 8px; font-family: 'Plex Mono', "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace; font-size: 12.5px; color: var(--hero-ink); opacity: 0.9; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-link { color: var(--hero-ink); font-family: 'Plex Mono', "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace; font-size: 14px; padding: 10px 4px; text-decoration: underline; text-underline-offset: 4px; }
+  .hero-link:hover { color: var(--accent); }
+  .hero-note { max-width: 560px; margin: 22px 0 0; font-size: 14px; color: var(--hero-ink); opacity: 0.75; }
+  .hero-note a { color: var(--hero-ink); }
+  @media (max-width: 800px) {
+    .hero { padding: 32px 0 44px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+    .reel3 { flex: 0 0 150px; width: 150px; }
+    .rail-btn { display: none; }
+  }
   /* Hero text sits over a fixed dark photo backdrop (not the page --bg),
      regardless of site theme — so it needs its own fixed light ink color
      rather than inheriting --text, which flips to near-black in light
      theme and becomes unreadable against the dark leather photo. */
-  .hero { --hero-ink: #F2EAE0; }
-  .hero h1 { font-size: clamp(44px, 8vw, 92px); margin: 22px 0 26px; color: var(--hero-ink); }
+  .hero { --hero-ink: #F2EAE0; --hero-bg: #15100D; --hero-edge: #3A2E22; }
+  .hero h1 { font-size: clamp(32px, 3.8vw, 48px); margin: 18px 0 20px; color: var(--hero-ink); text-wrap: balance; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p.lede {
-    max-width: 620px; margin: 0 auto 40px; font-size: 19px; color: var(--hero-ink); opacity: 0.85;
+    max-width: 560px; margin: 0 0 28px; font-size: 19px; color: var(--hero-ink); opacity: 0.85;
   }
-  .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-ctas { display: flex; gap: 16px; justify-content: flex-start; align-items: center; flex-wrap: wrap; }
   .btn-ghost {
     display: inline-flex; align-items: center; gap: 10px;
     border: 1px solid var(--border); color: var(--text);
@@ -346,7 +372,7 @@
   /* ── Footer ─────────────────────────────────────────────────────────── */
   footer { border-top: 1px solid var(--border); padding: 48px 0; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  footer .flinks { display: flex; gap: 24px; }
+  footer .flinks { display: flex; gap: 12px 24px; flex-wrap: wrap; }
   footer a { text-decoration: none; color: var(--text-faint); font-size: 13.5px; font-family: 'Plex Mono', "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace; }
   footer a:hover { color: var(--accent); }
   footer .copy { font-size: 13px; color: var(--text-faint); font-family: 'Plex Mono', "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace; }
@@ -377,7 +403,7 @@
       <a href="#features" class="hide-sm">기능</a>
       <a href="styles.html">스타일</a>
       <a href="#pricing" class="hide-sm">가격</a>
-      <a href="trial.html">무료 체험</a>
+      <a href="trial.html" class="nav-cta">무료 체험</a>
       <a href="#requirements" class="hide-sm">사양</a>
       <a href="#faq" class="hide-sm">자주 묻는 질문</a>
       <a href="../guide/" class="hide-sm">가이드</a>
@@ -390,27 +416,20 @@
 
 <main>
   <section class="hero">
-    <video class="hero-video" id="heroVideo" muted loop playsinline
-           poster="../media/hero-poster.jpg" aria-hidden="true">
-      <source src="../media/hero-loop.mp4" type="video/mp4">
-    </video>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <span class="eyebrow">로컬 AI 콘텐츠 공방</span>
-      <h1 class="display">MoneyForge: 공방은 당신의 것.<br><em>사용량 과금 없이.</em></h1>
-      <p class="lede">MoneyForge는 내 NVIDIA 그래픽카드로 이미지, 영상, 무비, 뮤직비디오, 내레이션 쇼츠를 만드는 로컬 AI 앱이에요. YouTube에는 클릭 한 번으로 올리고, Facebook, Instagram, Threads, TikTok도 곧 지원돼요. 그전까지는 영상을 내려받아 각 앱에서 올리면 돼요. 얼리 액세스 49달러. 크레딧도, 월 한도도, 생성당 과금도 없어요.</p>
-      <div class="hero-ctas">
-        <a class="btn" href="trial.html">7일 무료 체험 →</a>
-        <a class="btn-ghost" href="styles.html">모든 스타일 보기</a>
-        <a class="btn-ghost" href="#pricing">가격 보기</a>
-        <a class="btn-ghost" href="#requirements">GPU 확인</a>
+      <div class="hero-copy">
+        <span class="eyebrow">로컬 영상 제작 · WINDOWS + NVIDIA</span>
+        <h1 class="display">내레이션 쇼츠를,<br><em>내 PC에서 직접 만드세요.</em></h1>
+        <p class="lede">아이디어를 입력하면 자막이 들어간 짧은 영상이 만들어져요. 크레딧도, 월 사용 한도도 없어요. 얼리 액세스 49달러, 7일 무료 체험.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="trial.html">7일 무료 체험 →</a>
+          <a class="hero-link" href="#pricing">가격 보기</a>
+        </div>
+        <p class="hero-note">Windows와 NVIDIA 그래픽카드가 필요해요(<a href="#requirements">내 PC 확인</a>). 5장면 릴스를 4GB 노트북에서 만드는 데 약 3분 걸렸어요(한 번 측정한 값).</p>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><div class="n mono">0</div><div class="l">생성 크레딧</div></div>
-        <div class="hero-stat"><div class="n mono">100%</div><div class="l">내 PC에서 생성</div></div>
-        <div class="hero-stat"><div class="n mono">$0</div><div class="l">생성 비용</div></div>
-      </div>
+      <div class="rail"><div class="rail-head"><span>클립 12개, 모두 앱으로 만들었어요</span><span class="rail-nav"><button type="button" class="rail-btn" id="railPrev" aria-label="이전 클립">&#8592;</button><button type="button" class="rail-btn" id="railNext" aria-label="다음 클립">&#8594;</button></span></div><div class="reels" id="reels"><figure class="reel3"><video muted loop playsinline preload="metadata" poster="../media/hero/narrated.jpg" aria-label="A narrated short about the anglerfish, made in MoneyForge"><source src="../media/hero/narrated.mp4" type="video/mp4"></video><button type="button" class="sound-chip" id="soundChip" aria-pressed="false">소리 켜기</button><figcaption>내레이션 쇼츠</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-data-race.jpg" aria-label="A sourced population chart race, drawn in code"><source src="../media/hero/rail-data-race.mp4" type="video/mp4"></video><figcaption>데이터 레이스</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-quiz.jpg" aria-label="A quiz clip, drawn in code"><source src="../media/hero/rail-quiz.mp4" type="video/mp4"></video><figcaption>퀴즈</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-stick-explainer.jpg" aria-label="A stick-figure explainer, drawn in code"><source src="../media/hero/rail-stick-explainer.mp4" type="video/mp4"></video><figcaption>막대 인간 설명</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-receipt.jpg" aria-label="A grocery receipt that unrolls and adds up, drawn in code"><source src="../media/hero/rail-receipt.mp4" type="video/mp4"></video><figcaption>영수증 펼치기</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-big-number.jpg" aria-label="A big number that counts up to a sourced figure, drawn in code"><source src="../media/hero/rail-big-number.mp4" type="video/mp4"></video><figcaption>큰 숫자</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-comparison.jpg" aria-label="A two-sided comparison with bars to true ratio, drawn in code"><source src="../media/hero/rail-comparison.mp4" type="video/mp4"></video><figcaption>나란히 비교</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-map-story.jpg" aria-label="A map that lights up a ranking, drawn in code"><source src="../media/hero/rail-map-story.mp4" type="video/mp4"></video><figcaption>지도 스토리</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-history-atlas.jpg" aria-label="A dated route on a map, drawn in code"><source src="../media/hero/rail-history-atlas.mp4" type="video/mp4"></video><figcaption>역사 아틀라스</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-case-board.jpg" aria-label="A pinned-card case board with a string, drawn in code"><source src="../media/hero/rail-case-board.mp4" type="video/mp4"></video><figcaption>사건 보드</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-health-board.jpg" aria-label="A stick-figure health explainer, drawn in code"><source src="../media/hero/rail-health-board.mp4" type="video/mp4"></video><figcaption>건강 설명</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-cutaway.jpg" aria-label="A 3D cutaway of Earth's layers, drawn in code"><source src="../media/hero/rail-cutaway.mp4" type="video/mp4"></video><figcaption>3D 단면</figcaption></figure></div></div>
     </div>
   </section>
 
@@ -442,7 +461,7 @@
         <div class="cmp-cell mf"><div class="who">MoneyForge Personal</div><div class="price mono">$49<small>한 번, 얼리 액세스, 무제한</small></div></div>
         <div class="cmp-cell mf"><div class="who">MoneyForge Pro</div><div class="price mono">$99<small>한 번, 얼리 액세스, 무제한</small></div></div>
       </div>
-      <p class="section-lede" style="margin-top:24px">얼굴 없는 릴스 도구, AI 영상 생성기, 콘텐츠 재가공 플랫폼의 올해 기준 시작 가격이에요. 모두 생성할 때마다 클라우드 연산 비용을 내기 때문에 사용량을 제한해요. MoneyForge는 내 GPU에서 돌아가니 어떤 요금제에도 사용량 과금이 없어요.</p>
+      <p class="section-lede" style="margin-top:24px">얼굴 없는 릴스 도구, AI 영상 생성기, 콘텐츠 재활용 플랫폼의 입문 가격이에요(2026년 11월 29일 확인, 출처는 비교 페이지에 있어요). 이 서비스들은 생성할 때마다 클라우드 추론 비용을 내기 때문에 사용량을 제한해요. MoneyForge는 내 GPU에서 돌아가므로, 어느 요금제에도 사용량 미터가 없어요.</p>
     </div>
   </section>
 
@@ -459,7 +478,7 @@
             <li>모든 미디어 유형: 이미지, 영상, 무비, 뮤직비디오, 얼굴 없는 릴스</li>
             <li>생성 한도도 크레딧도 없음, 표준 해상도 출력</li>
             <li>무료 내레이션 음성 내장, 내 ElevenLabs 계정으로 음성 복제 가능</li>
-            <li>YouTube에 클릭 한 번으로 게시, Facebook, Instagram, Threads, TikTok 곧 지원</li>
+            <li>YouTube에 한 번에 게시, Facebook·Instagram·Threads·TikTok은 각 플랫폼이 승인하는 대로</li>
             <li>정한 주기로 새 릴스를 만들어 YouTube에 올리는 자동 스케줄러</li>
             <li>모든 작업이 내 PC에서 이뤄져요. 직접 게시하지 않는 한 만든 것이 밖으로 나가지 않아요</li>
           </ul>
@@ -530,7 +549,7 @@
       </details>
       <details class="faq">
         <summary>설치한 뒤에는 어떻게 되나요?</summary>
-        <p>MoneyForge가 알아서 설정해요. 처음 실행할 때 생성 엔진과 필요한 모델(약 21GB, 12GB 카드에서는 영상 모델 약 64GB 추가)을 내려받고 진행률, 속도, 남은 시간을 보여 줘요. 계정, API 키, 파일을 직접 찾는 일은 필요 없어요.</p>
+        <p>MoneyForge는 스스로 설정돼요. 처음 실행하면 생성 엔진과 필요한 모델(약 21GB, 12GB 카드에서는 영상 모델 약 64GB가 추가돼요)을 내려받고, 진행률·속도·남은 시간을 보여줘요. API 키도, 파일을 직접 찾는 일도 필요 없어요. (무료 체험 자체는 Gumroad에서 이메일을 입력해야 해요.)</p>
       </details>
       <details class="faq">
         <summary>내 목소리를 복제해서 내레이션할 수 있나요?</summary>
@@ -542,7 +561,7 @@
       </details>
       <details class="faq">
         <summary>플랫폼에 올리는 데 추가 비용이 드나요?</summary>
-        <p>아니요. YouTube, Pinterest, Facebook, Instagram, Threads, TikTok에 올리는 데 추가 비용은 없어요. X는 지원되면 게시물당 소액(약 0.01달러)이 내 X 개발자 계정에 직접 청구돼요. 이건 X의 요금이지 저희 요금이 아니에요.</p>
+        <p>YouTube 게시에는 추가 비용이 없어요. 다른 플랫폼은 아직 열리지 않았고(Pinterest는 제한된 미리보기예요), 각 플랫폼을 켜기 전에 비용이 있다면 얼마인지 알려드릴게요.</p>
       </details>
     </div>
   </section>
@@ -557,6 +576,8 @@
       <a href="../terms.html">이용약관 (영어)</a>
       <a href="../ideas/faceless-youtube-channel-ideas.html">Faceless YouTube ideas</a>
       <a href="../vs/autoshorts.html">MoneyForge vs AutoShorts.ai</a>
+      <a href="../vs/pictory.html">MoneyForge vs Pictory</a>
+      <a href="../vs/revid.html">MoneyForge vs Revid</a>
     </div>
   </div>
 </footer>
@@ -586,9 +607,37 @@
   // preference. Reduced-motion users see the static `poster` frame — the
   // correct behavior, not a degraded one.
   (function () {
-    var video = document.getElementById('heroVideo');
-    if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.play().catch(function () { /* autoplay-policy rejection — poster stays visible, non-fatal */ });
+    var vids = [].slice.call(document.querySelectorAll('.reel3 video'));
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Only the tiles actually on screen play (all the others keep their poster, preload=none): the hero stays light on mobile data.
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting) { v.play().catch(function () { /* autoplay refused: poster stays */ }); } else { v.pause(); }
+        });
+      }, { threshold: 0.5 });
+      vids.forEach(function (v) { io.observe(v); });
+    }
+    // Arrow buttons scroll the rail by three tiles.
+    var rail = document.getElementById('reels');
+    function step(dir) { rail.scrollBy({ left: dir * 3 * 172, behavior: reduced ? 'auto' : 'smooth' }); }
+    var pv = document.getElementById('railPrev'), nx = document.getElementById('railNext');
+    if (pv) pv.addEventListener('click', function () { step(-1); });
+    if (nx) nx.addEventListener('click', function () { step(1); });
+    // "Tap for sound": the lead tile has a real narration track. Sound starts only from this click (browsers refuse unmuted
+    // autoplay anyway); a second click mutes it again. The lead pauses (and so goes silent) when it scrolls out of view.
+    var chip = document.getElementById('soundChip');
+    if (chip) {
+      var lead = chip.parentNode.querySelector('video');
+      chip.addEventListener('click', function () {
+        var on = lead.muted;
+        lead.muted = !on;
+        if (on) { lead.currentTime = 0; }
+        lead.play().catch(function () { /* blocked: leave the chip as it was */ });
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        chip.textContent = on ? '소리 켜짐' : '소리 켜기';
+      });
     }
   })();
 </script>

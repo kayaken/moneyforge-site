@@ -186,7 +186,7 @@
     font-size: 20px; letter-spacing: 0.02em;
   }
   .wordmark b { color: var(--accent); }
-  .navlinks { display: flex; gap: 28px; align-items: center; }
+  .navlinks { display: flex; gap: 22px; align-items: center; }
   .navlinks a {
     text-decoration: none; font-size: 14px; color: var(--text-dim);
     font-family: 'Plex Mono', "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Source Han Sans TC", monospace; letter-spacing: 0.02em;
@@ -195,7 +195,10 @@
   .navlinks a, .theme-toggle { white-space: nowrap; }
   .navlinks { gap: 20px; margin-left: 28px; }
   @media (max-width: 1180px) { .navlinks .hide-sm { display: none; } }
-  @media (max-width: 640px) { .navlinks .hide-sm { display: none; } }
+  .navlinks a.nav-cta { color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; }
+  .navlinks a.nav-cta:hover { background: var(--accent); color: #100C09; }
+  @media (max-width: 400px) { .navlinks a[href="styles.html"] { display: none; } }
+  @media (max-width: 640px) { .navlinks .hide-sm { display: none; } .navlinks { gap: 8px; } .navlinks a.nav-cta { padding: 4px 8px; } .nav .wrap { gap: 16px; } .navlinks a { white-space: nowrap; } .navlinks .theme-toggle { display: none; } }
 
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
@@ -209,7 +212,7 @@
   :root[data-theme="light"] .btn, .btn { color: #100C09; }
 
   /* ── Hero ───────────────────────────────────────────────────────────── */
-  .hero { position: relative; overflow: hidden; padding: 120px 0 100px; }
+  .hero { position: relative; overflow: hidden; padding: 64px 0 64px; background: var(--hero-bg); }
   /* Looping hero video (Tier 2a, product+design audit 2026-07-18) — a real
      MoneyForge-generated reel, "proof, not decoration." Layering, bottom
      to top: video (0) → hero-glow (1, reads on top of the footage) →
@@ -237,18 +240,41 @@
     .hero-glow { animation: pulse 7s ease-in-out infinite; }
   }
   @keyframes pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-  .hero-inner { position: relative; z-index: 3; text-align: center; }
+  .hero-inner { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1fr) 534px; gap: 40px; align-items: center; text-align: left; }
+  .hero-copy { min-width: 0; }
+  /* One rail of identical 9:16 tiles (same width, same height, same one-line caption), so nothing misaligns. */
+  .rail { min-width: 0; }
+  .rail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 10px; font-family: 'Plex Mono', "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Source Han Sans TC", monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--hero-ink); opacity: 0.9; }
+  .rail-nav { display: inline-flex; gap: 6px; }
+  .rail-btn { width: 32px; height: 28px; padding: 0; font: inherit; font-size: 14px; line-height: 1; color: var(--hero-ink); background: transparent; border: 1px solid rgba(242,234,224,0.4); cursor: pointer; }
+  .rail-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .reels { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+  .reel3 { margin: 0; flex: 0 0 158px; width: 158px; scroll-snap-align: start; position: relative; }
+  .sound-chip { position: absolute; top: 10px; left: 10px; z-index: 4; font-family: 'Plex Mono', "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Source Han Sans TC", monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--hero-ink); background: var(--hero-bg); border: 1px solid var(--accent); padding: 6px 10px; cursor: pointer; }
+  .sound-chip:hover, .sound-chip[aria-pressed="true"] { background: var(--accent); color: #100C09; }
+  .reel3 video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--hero-edge); background: var(--hero-bg); }
+  .reel3 figcaption { margin-top: 8px; font-family: 'Plex Mono', "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Source Han Sans TC", monospace; font-size: 12.5px; color: var(--hero-ink); opacity: 0.9; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-link { color: var(--hero-ink); font-family: 'Plex Mono', "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Source Han Sans TC", monospace; font-size: 14px; padding: 10px 4px; text-decoration: underline; text-underline-offset: 4px; }
+  .hero-link:hover { color: var(--accent); }
+  .hero-note { max-width: 560px; margin: 22px 0 0; font-size: 14px; color: var(--hero-ink); opacity: 0.75; }
+  .hero-note a { color: var(--hero-ink); }
+  @media (max-width: 800px) {
+    .hero { padding: 32px 0 44px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+    .reel3 { flex: 0 0 150px; width: 150px; }
+    .rail-btn { display: none; }
+  }
   /* Hero text sits over a fixed dark photo backdrop (not the page --bg),
      regardless of site theme — so it needs its own fixed light ink color
      rather than inheriting --text, which flips to near-black in light
      theme and becomes unreadable against the dark leather photo. */
-  .hero { --hero-ink: #F2EAE0; }
-  .hero h1 { font-size: clamp(44px, 8vw, 92px); margin: 22px 0 26px; color: var(--hero-ink); }
+  .hero { --hero-ink: #F2EAE0; --hero-bg: #15100D; --hero-edge: #3A2E22; }
+  .hero h1 { font-size: clamp(32px, 3.8vw, 48px); margin: 18px 0 20px; color: var(--hero-ink); text-wrap: balance; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p.lede {
-    max-width: 620px; margin: 0 auto 40px; font-size: 19px; color: var(--hero-ink); opacity: 0.85;
+    max-width: 560px; margin: 0 0 28px; font-size: 19px; color: var(--hero-ink); opacity: 0.85;
   }
-  .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-ctas { display: flex; gap: 16px; justify-content: flex-start; align-items: center; flex-wrap: wrap; }
   .btn-ghost {
     display: inline-flex; align-items: center; gap: 10px;
     border: 1px solid var(--border); color: var(--text);
@@ -346,7 +372,7 @@
   /* ── Footer ─────────────────────────────────────────────────────────── */
   footer { border-top: 1px solid var(--border); padding: 48px 0; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  footer .flinks { display: flex; gap: 24px; }
+  footer .flinks { display: flex; gap: 12px 24px; flex-wrap: wrap; }
   footer a { text-decoration: none; color: var(--text-faint); font-size: 13.5px; font-family: 'Plex Mono', "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Source Han Sans TC", monospace; }
   footer a:hover { color: var(--accent); }
   footer .copy { font-size: 13px; color: var(--text-faint); font-family: 'Plex Mono', "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Source Han Sans TC", monospace; }
@@ -374,7 +400,7 @@
       <a href="#features" class="hide-sm">功能</a>
       <a href="styles.html">風格</a>
       <a href="#pricing" class="hide-sm">價格</a>
-      <a href="trial.html">免費試用</a>
+      <a href="trial.html" class="nav-cta">免費試用</a>
       <a href="#requirements" class="hide-sm">系統需求</a>
       <a href="#faq" class="hide-sm">常見問題</a>
       <a href="../guide/zh-tw/" class="hide-sm">使用手冊</a>
@@ -387,27 +413,20 @@
 
 <main>
   <section class="hero">
-    <video class="hero-video" id="heroVideo" muted loop playsinline
-           poster="../media/hero-poster.jpg" aria-hidden="true">
-      <source src="../media/hero-loop.mp4" type="video/mp4">
-    </video>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <span class="eyebrow">本地 AI 內容工坊</span>
-      <h1 class="display">工具歸你所有，<br><em>不再按次計費。</em></h1>
-      <p class="lede">MoneyForge 是一款本地 AI 應用程式，用你自己的 NVIDIA 顯示卡生成圖片、影片、短片、音樂 MV 和配音短影片。一鍵發布到 YouTube；Facebook、Instagram、Threads 和 TikTok 的發布功能即將推出，在此之前請下載影片，再到對應的 App 上傳。搶先體驗價 $49，沒有點數，沒有每月上限，永遠不按次收費。</p>
-      <div class="hero-ctas">
-        <a class="btn" href="trial.html">免費試用 7 天 →</a>
-        <a class="btn-ghost" href="styles.html">看全部風格</a>
-        <a class="btn-ghost" href="#pricing">查看價格</a>
-        <a class="btn-ghost" href="#requirements">檢查你的顯示卡</a>
+      <div class="hero-copy">
+        <span class="eyebrow">本地影片製作 · WINDOWS + NVIDIA</span>
+        <h1 class="display">一條配音短影片，<br><em>在你自己的電腦上完成。</em></h1>
+        <p class="lede">輸入一個想法，就能得到帶字幕的短影片。沒有點數，沒有每月上限。搶先體驗價 $49，免費試用 7 天。</p>
+        <div class="hero-ctas">
+          <a class="btn" href="trial.html">免費試用 7 天 →</a>
+          <a class="hero-link" href="#pricing">查看價格</a>
+        </div>
+        <p class="hero-note">需要 Windows 電腦和 NVIDIA 顯示卡（<a href="#requirements">看看你的是否支援</a>）。一條 5 個場景的 Reel 在 4 GB 顯示記憶體的筆電上耗時約 3 分鐘（僅一次實測）。</p>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><div class="n mono">0</div><div class="l">生成點數</div></div>
-        <div class="hero-stat"><div class="n mono">100%</div><div class="l">在你的電腦上生成</div></div>
-        <div class="hero-stat"><div class="n mono">$0</div><div class="l">生成費用</div></div>
-      </div>
+      <div class="rail"><div class="rail-head"><span>12 個片段，全部由應用製作</span><span class="rail-nav"><button type="button" class="rail-btn" id="railPrev" aria-label="上一組片段">&#8592;</button><button type="button" class="rail-btn" id="railNext" aria-label="下一組片段">&#8594;</button></span></div><div class="reels" id="reels"><figure class="reel3"><video muted loop playsinline preload="metadata" poster="../media/hero/narrated.jpg" aria-label="A narrated short about the anglerfish, made in MoneyForge"><source src="../media/hero/narrated.mp4" type="video/mp4"></video><button type="button" class="sound-chip" id="soundChip" aria-pressed="false">點擊開啟聲音</button><figcaption>配音短影片</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-data-race.jpg" aria-label="A sourced population chart race, drawn in code"><source src="../media/hero/rail-data-race.mp4" type="video/mp4"></video><figcaption>資料競速</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-quiz.jpg" aria-label="A quiz clip, drawn in code"><source src="../media/hero/rail-quiz.mp4" type="video/mp4"></video><figcaption>問答</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-stick-explainer.jpg" aria-label="A stick-figure explainer, drawn in code"><source src="../media/hero/rail-stick-explainer.mp4" type="video/mp4"></video><figcaption>火柴人講解</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-receipt.jpg" aria-label="A grocery receipt that unrolls and adds up, drawn in code"><source src="../media/hero/rail-receipt.mp4" type="video/mp4"></video><figcaption>小票展開</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-big-number.jpg" aria-label="A big number that counts up to a sourced figure, drawn in code"><source src="../media/hero/rail-big-number.mp4" type="video/mp4"></video><figcaption>大數字</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-comparison.jpg" aria-label="A two-sided comparison with bars to true ratio, drawn in code"><source src="../media/hero/rail-comparison.mp4" type="video/mp4"></video><figcaption>對比</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-map-story.jpg" aria-label="A map that lights up a ranking, drawn in code"><source src="../media/hero/rail-map-story.mp4" type="video/mp4"></video><figcaption>地圖故事</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-history-atlas.jpg" aria-label="A dated route on a map, drawn in code"><source src="../media/hero/rail-history-atlas.mp4" type="video/mp4"></video><figcaption>歷史圖集</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-case-board.jpg" aria-label="A pinned-card case board with a string, drawn in code"><source src="../media/hero/rail-case-board.mp4" type="video/mp4"></video><figcaption>線索板</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-health-board.jpg" aria-label="A stick-figure health explainer, drawn in code"><source src="../media/hero/rail-health-board.mp4" type="video/mp4"></video><figcaption>健康講解</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="../media/hero/rail-cutaway.jpg" aria-label="A 3D cutaway of Earth's layers, drawn in code"><source src="../media/hero/rail-cutaway.mp4" type="video/mp4"></video><figcaption>3D 剖面</figcaption></figure></div></div>
     </div>
   </section>
 
@@ -439,7 +458,7 @@
         <div class="cmp-cell mf"><div class="who">MoneyForge 個人版</div><div class="price mono">$49<small> 一次買斷</small></div></div>
         <div class="cmp-cell mf"><div class="who">MoneyForge 專業版</div><div class="price mono">$99<small> 一次買斷</small></div></div>
       </div>
-      <p class="section-lede" style="margin-top:24px">以上為今年無露臉短影片工具、AI 影片生成器和內容二次剪輯平台的入門價格。它們都按用量計費，因為每次生成都要付雲端算力費用。MoneyForge 在你的顯示卡上執行，兩個版本都不需要計費。</p>
+      <p class="section-lede" style="margin-top:24px">無人出鏡的 Reel 工具、AI 影片生成器和內容再利用平台的入門價格，價格核對於 2026 年 11 月 29 日（來源見對比頁）。它們都要限制用量，因為每次生成都要支付雲端推理成本。MoneyForge 在你自己的 GPU 上執行，兩個版本都沒有計量。</p>
     </div>
   </section>
 
@@ -456,7 +475,7 @@
             <li>所有類型：圖片、影片、短片、音樂 MV、無露臉短影片</li>
             <li>不限生成次數，沒有點數，標準解析度輸出</li>
             <li>免費內建配音語音；可用你自己的 ElevenLabs 帳號克隆聲音</li>
-            <li>一鍵發布到 YouTube；Facebook、Instagram、Threads 和 TikTok 即將推出</li>
+            <li>一鍵發布到 YouTube；Facebook、Instagram、Threads 和 TikTok 將在各平台批准後陸續開放</li>
             <li>定時功能：按你設定的頻率製作新的短影片並發布到 YouTube</li>
             <li>完全在你自己的電腦上執行，除非你發布，生成的內容不會離開你的電腦</li>
           </ul>
@@ -515,7 +534,7 @@
       </details>
       <details class="faq">
         <summary>可以退款嗎？</summary>
-        <p>可以。在 Gumroad 購買的個人版與專業版都享有 30 天退款保證。可透過 Gumroad 申請，或<a href="support.html">聯絡支援</a>，退款會退回原付款方式。想先確認你的電腦能不能用，可以先試用 7 天免費版。</p>
+        <p>可以。在 Gumroad 購買的個人版和專業版均享 30 天退款保證。可透過 Gumroad 申請，或<a href="support.html">聯絡支援</a>，退款會退回原支付方式。想先確認你的電腦能不能用，可以先試用 7 天免費版。</p>
       </details>
       <details class="faq">
         <summary>我的資料會上傳到雲端嗎？</summary>
@@ -527,7 +546,7 @@
       </details>
       <details class="faq">
         <summary>安裝之後要做什麼？</summary>
-        <p>MoneyForge 會自動完成設定。首次執行時，它會自己下載生成引擎和所需模型（約 21GB，12GB 顯示卡還會下載約 64GB 影片模型），並顯示進度、速度和剩餘時間。不需要註冊帳號、API 金鑰，也不用自己找檔案。</p>
+        <p>MoneyForge 會自動完成設定。首次執行時，它會下載生成引擎和所需模型（約 21 GB，12 GB 顯示卡上另有約 64 GB 的影片模型），並顯示進度、速度和剩餘時間。不需要 API 金鑰，也不用手動找檔案。（免費試用本身需要在 Gumroad 填寫你的信箱。）</p>
       </details>
       <details class="faq">
         <summary>可以用我自己的聲音配音嗎？</summary>
@@ -539,7 +558,7 @@
       </details>
       <details class="faq">
         <summary>發布到平台需要額外付費嗎？</summary>
-        <p>不需要。發布到 YouTube、Pinterest、Facebook、Instagram、Threads 和 TikTok 都不額外收費。X 支援後，每則貼文會由 X 向你自己的開發者帳號收取少量費用（約 $0.01），這是 X 收的，不是我們。</p>
+        <p>發布到 YouTube 不需要額外付費。其他平台尚未開放（Pinterest 為有限預覽），在開放之前，我們會說明各平台是否收費、收費多少。</p>
       </details>
     </div>
   </section>
@@ -554,6 +573,8 @@
       <a href="../terms.html">服務條款（英文）</a>
       <a href="../ideas/faceless-youtube-channel-ideas.html">Faceless YouTube ideas</a>
       <a href="../vs/autoshorts.html">MoneyForge vs AutoShorts.ai</a>
+      <a href="../vs/pictory.html">MoneyForge vs Pictory</a>
+      <a href="../vs/revid.html">MoneyForge vs Revid</a>
     </div>
   </div>
 </footer>
@@ -583,9 +604,37 @@
   // preference. Reduced-motion users see the static `poster` frame — the
   // correct behavior, not a degraded one.
   (function () {
-    var video = document.getElementById('heroVideo');
-    if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.play().catch(function () { /* autoplay-policy rejection — poster stays visible, non-fatal */ });
+    var vids = [].slice.call(document.querySelectorAll('.reel3 video'));
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Only the tiles actually on screen play (all the others keep their poster, preload=none): the hero stays light on mobile data.
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting) { v.play().catch(function () { /* autoplay refused: poster stays */ }); } else { v.pause(); }
+        });
+      }, { threshold: 0.5 });
+      vids.forEach(function (v) { io.observe(v); });
+    }
+    // Arrow buttons scroll the rail by three tiles.
+    var rail = document.getElementById('reels');
+    function step(dir) { rail.scrollBy({ left: dir * 3 * 172, behavior: reduced ? 'auto' : 'smooth' }); }
+    var pv = document.getElementById('railPrev'), nx = document.getElementById('railNext');
+    if (pv) pv.addEventListener('click', function () { step(-1); });
+    if (nx) nx.addEventListener('click', function () { step(1); });
+    // "Tap for sound": the lead tile has a real narration track. Sound starts only from this click (browsers refuse unmuted
+    // autoplay anyway); a second click mutes it again. The lead pauses (and so goes silent) when it scrolls out of view.
+    var chip = document.getElementById('soundChip');
+    if (chip) {
+      var lead = chip.parentNode.querySelector('video');
+      chip.addEventListener('click', function () {
+        var on = lead.muted;
+        lead.muted = !on;
+        if (on) { lead.currentTime = 0; }
+        lead.play().catch(function () { /* blocked: leave the chip as it was */ });
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        chip.textContent = on ? '聲音已開' : '點擊開啟聲音';
+      });
     }
   })();
 </script>
