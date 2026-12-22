@@ -182,6 +182,7 @@
       <tr><td>Internet</td><td>Needed for the first-run downloads (about 21 GB, plus about 64 GB for video models)</td></tr>
     </table>
     <p class="small">Not sure what graphics card you have? Press Ctrl+Shift+Esc, open the Performance tab, and click GPU. The name and "Dedicated GPU memory" are shown on the right.</p>
+    <p class="small"><strong>On a Mac?</strong> There's no Mac version yet. <a id="macWaitlist" href="https://kaya855.gumroad.com/l/moneyforge-mac?wanted=true&amp;utm_source=site&amp;utm_campaign=trial-page">Join the Mac waitlist</a> and we'll email you if we make one. It would be for Apple Silicon Macs (M1 or newer), images and narrated shorts only.</p>
 
     <h2>How it works</h2>
     <ol class="steps">
@@ -234,6 +235,7 @@
     if(!u.has('utm_source'))return;if(!u.has('utm_medium'))u.set('utm_medium','social');
     u.set('mf',(u.get('utm_source')+'.'+(u.get('utm_campaign')||'none')).slice(0,80));
     var a=document.getElementById('trialDownload');if(a)a.href=a.href.split('?')[0]+'?'+u.toString();
+    var m=document.getElementById('macWaitlist');if(m)m.href=m.href.split('?')[0]+'?wanted=true&'+u.toString();
   }catch(e){}})();
 </script>
 </body>
