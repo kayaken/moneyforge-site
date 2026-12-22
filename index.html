@@ -195,7 +195,7 @@
   .navlinks a:hover { color: var(--accent); }
   .navlinks a.nav-cta { color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; }
   .navlinks a.nav-cta:hover { background: var(--accent); color: #100C09; }
-  @media (max-width: 380px) { .navlinks a[href="styles.html"] { display: none; } }
+  @media (max-width: 400px) { .navlinks a[href="styles.html"] { display: none; } }
   @media (max-width: 640px) { .navlinks .hide-sm { display: none; } .navlinks { gap: 8px; } .navlinks a.nav-cta { padding: 4px 8px; } .nav .wrap { gap: 16px; } .navlinks a { white-space: nowrap; } .navlinks .theme-toggle { display: none; } }
 
   .btn {
@@ -238,16 +238,20 @@
     .hero-glow { animation: pulse 7s ease-in-out infinite; }
   }
   @keyframes pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-  .hero-inner { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 56px; align-items: center; text-align: left; }
+  .hero-inner { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1fr) 534px; gap: 40px; align-items: center; text-align: left; }
   .hero-copy { min-width: 0; }
-  .reels { display: flex; gap: 14px; }
-  .reel3 { margin: 0; width: 112px; position: relative; }
+  /* One rail of identical 9:16 tiles (same width, same height, same one-line caption), so nothing misaligns. */
+  .rail { min-width: 0; }
+  .rail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 10px; font-family: 'Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--hero-ink); opacity: 0.9; }
+  .rail-nav { display: inline-flex; gap: 6px; }
+  .rail-btn { width: 32px; height: 28px; padding: 0; font: inherit; font-size: 14px; line-height: 1; color: var(--hero-ink); background: transparent; border: 1px solid rgba(242,234,224,0.4); cursor: pointer; }
+  .rail-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .reels { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+  .reel3 { margin: 0; flex: 0 0 158px; width: 158px; scroll-snap-align: start; position: relative; }
   .sound-chip { position: absolute; top: 10px; left: 10px; z-index: 4; font-family: 'Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--hero-ink); background: var(--hero-bg); border: 1px solid var(--accent); padding: 6px 10px; cursor: pointer; }
   .sound-chip:hover, .sound-chip[aria-pressed="true"] { background: var(--accent); color: #100C09; }
-  .reel3:first-child { width: 250px; }
-  .reels { align-items: flex-start; }
   .reel3 video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--hero-edge); background: var(--hero-bg); }
-  .reel3 figcaption { margin-top: 8px; font-family: 'Plex Mono', monospace; font-size: 13px; color: var(--hero-ink); opacity: 0.9; line-height: 1.35; }
+  .reel3 figcaption { margin-top: 8px; font-family: 'Plex Mono', monospace; font-size: 12.5px; color: var(--hero-ink); opacity: 0.9; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hero-link { color: var(--hero-ink); font-family: 'Plex Mono', monospace; font-size: 14px; padding: 10px 4px; text-decoration: underline; text-underline-offset: 4px; }
   .hero-link:hover { color: var(--accent); }
   .hero-note { max-width: 560px; margin: 22px 0 0; font-size: 14px; color: var(--hero-ink); opacity: 0.75; }
@@ -255,9 +259,8 @@
   @media (max-width: 800px) {
     .hero { padding: 32px 0 44px; }
     .hero-inner { grid-template-columns: 1fr; gap: 28px; }
-    .reels { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-    .reel3, .reel3:first-child { flex: 0 0 150px; scroll-snap-align: start; }
-    .reel3:first-child { flex-basis: 190px; }
+    .reel3 { flex: 0 0 150px; width: 150px; }
+    .rail-btn { display: none; }
   }
   /* Hero text sits over a fixed dark photo backdrop (not the page --bg),
      regardless of site theme — so it needs its own fixed light ink color
@@ -415,7 +418,7 @@
         </div>
         <p class="hero-note">Needs Windows + an NVIDIA graphics card (<a href="#requirements">check yours</a>). A 5-scene reel took about 3 minutes on a 4 GB laptop (one measured run).</p>
       </div>
-      <div class="reels"><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/narrated.jpg" aria-label="A narrated short about the anglerfish, made in MoneyForge"><source src="media/hero/narrated.mp4" type="video/mp4"></video><button type="button" class="sound-chip" id="soundChip" aria-pressed="false">Tap for sound</button><figcaption>A narrated short, made in MoneyForge</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/chart-race.jpg" aria-label="A sourced chart, drawn in code"><source src="media/hero/chart-race.mp4" type="video/mp4"></video><figcaption>A sourced chart, drawn in code</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/whiteboard.jpg" aria-label="Whiteboard explainer"><source src="media/hero/whiteboard.mp4" type="video/mp4"></video><figcaption>Whiteboard explainer</figcaption></figure></div>
+      <div class="rail"><div class="rail-head"><span>12 clips, all made by the app</span><span class="rail-nav"><button type="button" class="rail-btn" id="railPrev" aria-label="Previous clips">&#8592;</button><button type="button" class="rail-btn" id="railNext" aria-label="Next clips">&#8594;</button></span></div><div class="reels" id="reels"><figure class="reel3"><video muted loop playsinline preload="metadata" poster="media/hero/narrated.jpg" aria-label="A narrated short about the anglerfish, made in MoneyForge"><source src="media/hero/narrated.mp4" type="video/mp4"></video><button type="button" class="sound-chip" id="soundChip" aria-pressed="false">Tap for sound</button><figcaption>Narrated short</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-data-race.jpg" aria-label="A sourced population chart race, drawn in code"><source src="media/hero/rail-data-race.mp4" type="video/mp4"></video><figcaption>Data race</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-quiz.jpg" aria-label="A quiz clip, drawn in code"><source src="media/hero/rail-quiz.mp4" type="video/mp4"></video><figcaption>Quiz</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-stick-explainer.jpg" aria-label="A stick-figure explainer, drawn in code"><source src="media/hero/rail-stick-explainer.mp4" type="video/mp4"></video><figcaption>Stick explainer</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-receipt.jpg" aria-label="A grocery receipt that unrolls and adds up, drawn in code"><source src="media/hero/rail-receipt.mp4" type="video/mp4"></video><figcaption>Receipt unroll</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-big-number.jpg" aria-label="A big number that counts up to a sourced figure, drawn in code"><source src="media/hero/rail-big-number.mp4" type="video/mp4"></video><figcaption>Big number</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-comparison.jpg" aria-label="A two-sided comparison with bars to true ratio, drawn in code"><source src="media/hero/rail-comparison.mp4" type="video/mp4"></video><figcaption>Side-by-side</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-map-story.jpg" aria-label="A map that lights up a ranking, drawn in code"><source src="media/hero/rail-map-story.mp4" type="video/mp4"></video><figcaption>Map story</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-history-atlas.jpg" aria-label="A dated route on a map, drawn in code"><source src="media/hero/rail-history-atlas.mp4" type="video/mp4"></video><figcaption>History atlas</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-case-board.jpg" aria-label="A pinned-card case board with a string, drawn in code"><source src="media/hero/rail-case-board.mp4" type="video/mp4"></video><figcaption>Case board</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-health-board.jpg" aria-label="A stick-figure health explainer, drawn in code"><source src="media/hero/rail-health-board.mp4" type="video/mp4"></video><figcaption>Health explainer</figcaption></figure><figure class="reel3"><video muted loop playsinline preload="none" poster="media/hero/rail-cutaway.jpg" aria-label="A 3D cutaway of Earth's layers, drawn in code"><source src="media/hero/rail-cutaway.mp4" type="video/mp4"></video><figcaption>3D cutaway</figcaption></figure></div></div>
     </div>
   </section>
 
@@ -593,15 +596,26 @@
   // preference. Reduced-motion users see the static `poster` frame — the
   // correct behavior, not a degraded one.
   (function () {
-    
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.reel3 video').forEach(function (video) {
-        video.play().catch(function () { /* autoplay-policy rejection: poster stays visible, non-fatal */ });
-      });
+    var vids = [].slice.call(document.querySelectorAll('.reel3 video'));
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Only the tiles actually on screen play (all the others keep their poster, preload=none): the hero stays light on mobile data.
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting) { v.play().catch(function () { /* autoplay refused: poster stays */ }); } else { v.pause(); }
+        });
+      }, { threshold: 0.5 });
+      vids.forEach(function (v) { io.observe(v); });
     }
-    // "Tap for sound": the lead clip has a real narration track. Sound only ever starts from this click
-    // (browsers refuse unmuted autoplay anyway); a second click mutes it again. Works for reduced-motion users too,
-    // because the click is their own action.
+    // Arrow buttons scroll the rail by three tiles.
+    var rail = document.getElementById('reels');
+    function step(dir) { rail.scrollBy({ left: dir * 3 * 172, behavior: reduced ? 'auto' : 'smooth' }); }
+    var pv = document.getElementById('railPrev'), nx = document.getElementById('railNext');
+    if (pv) pv.addEventListener('click', function () { step(-1); });
+    if (nx) nx.addEventListener('click', function () { step(1); });
+    // "Tap for sound": the lead tile has a real narration track. Sound starts only from this click (browsers refuse unmuted
+    // autoplay anyway); a second click mutes it again. The lead pauses (and so goes silent) when it scrolls out of view.
     var chip = document.getElementById('soundChip');
     if (chip) {
       var lead = chip.parentNode.querySelector('video');
