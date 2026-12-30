@@ -113,10 +113,10 @@
   <div class="plate" style="padding:32px 36px">
     <div class="bl"></div><div class="br"></div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: November 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
   <div class="callout">
-    <strong>The short version:</strong> MoneyForge is a desktop app that generates content on your own computer. We don't run a cloud service that sees your prompts, your images, or your videos. There's no MoneyForge server in the loop unless you deliberately connect one — a license check, or an optional cloud feature you turned on yourself.
+    <strong>The short version:</strong> MoneyForge is a desktop app that generates content on your own computer. We don't run a cloud service that sees your prompts, your images, or your videos. Our servers are involved only for license checks, for connecting some posting accounts (including YouTube), and for support messages you send us.
   </div>
 
   <h2>What happens on your machine</h2>
@@ -142,8 +142,8 @@
   <h2>Google user data (YouTube distribution)</h2>
   <p>If you connect a YouTube channel to publish generated videos, MoneyForge requests two Google OAuth scopes: <code>youtube.readonly</code> (to confirm which channel you're connected as) and <code>youtube.upload</code> (to publish a video you generated to that channel).</p>
   <ul>
-    <li><strong>What we access and store.</strong> When you connect an account, MoneyForge reads and stores, locally on your machine only: your YouTube channel ID, your channel title, and your channel's subscriber count (kept only to support an in-development feature gate that requires a minimum subscriber count; it is not currently used for anything else and is never displayed or transmitted anywhere). We also store the OAuth access token, refresh token, and token expiry that Google issues for the connection. MoneyForge does not access or store your subscriptions, watch history, comments, playlists, or recommendations, and does not read or upload any video except the one you explicitly choose to publish.</li>
-    <li><strong>Use.</strong> This data is used only to call the YouTube Data API directly from your machine — to confirm your connected channel and to upload the specific video you chose to publish.</li>
+    <li><strong>What we access and store.</strong> When you connect an account, MoneyForge reads and stores on your machine: your YouTube channel ID, your channel title, and your channel's subscriber count (kept only to support an in-development feature gate that requires a minimum subscriber count; it is not currently used for anything else and is never displayed or transmitted anywhere). We also store the OAuth access token, refresh token, and token expiry that Google issues for the connection. MoneyForge does not access or store your subscriptions, watch history, comments, playlists, or recommendations, and does not read or upload any video except the one you explicitly choose to publish.</li>
+    <li><strong>Use.</strong> This data is used only to call the YouTube Data API — to confirm your connected channel and to upload the specific video you chose to publish.</li>
     <li><strong>AI/ML training.</strong> MoneyForge never uses Google user data to develop, improve, or train any AI or machine-learning model, generalized or otherwise.</li>
     <li><strong>Sharing.</strong> This data is never shared with any third party, sold, or used for advertising.</li>
     <li><strong>Retention &amp; deletion.</strong> This data persists locally only until you click <strong>Disconnect</strong> next to the account on MoneyForge's Distribution page — which deletes the stored tokens and account data from your local database immediately, and also revokes the token with Google — or until you revoke access directly from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions page</a> at any time.</li>
@@ -153,16 +153,22 @@
   <h2>How this data is protected</h2>
   <p>MoneyForge is a local desktop application, not a cloud service — this shapes how Google user data is protected:</p>
   <ul>
-    <li><strong>No MoneyForge server in the loop.</strong> Your tokens and channel data are stored only in a local database file on your own computer. They are never transmitted to, or held by, any MoneyForge-operated server, because none exists in this flow.</li>
+    <li><strong>Our connection service.</strong> In the installed app, connecting YouTube goes through a MoneyForge-operated connection service, which holds the key Google requires. It receives the authorization from Google, reads your channel ID and title, and keeps the tokens only until your app collects them; they are deleted on collection, and an uncollected connection can no longer be collected after 10 minutes. About once an hour of use, your app sends its refresh token to the same service to get a new access token; the service passes it to Google and does not store it. Videos never pass through our servers: they upload from your computer to Google.</li>
     <li><strong>Encrypted in transit.</strong> Every call to Google's APIs, and the OAuth authorization flow itself, happens over TLS.</li>
-    <li><strong>PKCE-protected authorization.</strong> The OAuth sign-in flow uses PKCE (Proof Key for Code Exchange), so the authorization code can't be intercepted and exchanged by anything other than your own MoneyForge installation.</li>
-    <li><strong>Credentials kept out of the shipped application.</strong> The OAuth client secret used to talk to Google is held in a local environment configuration file, never bundled into the distributed application itself.</li>
+    <li><strong>One-time connection.</strong> Each connection attempt has its own single-use secret and is tied to your license and device, so another installation cannot collect your tokens.</li>
+    <li><strong>Credentials kept out of the shipped application.</strong> The client secret used to talk to Google stays on the connection service and is never included in the downloaded app.</li>
     <li><strong>Local access control.</strong> The MoneyForge interface that can view or manage a connected account sits behind its own local login, and the stored data is protected by your operating system's own user-account and file permissions, the same as any other file on your machine.</li>
     <li><strong>You control deletion.</strong> You can remove stored tokens and account data at any time — see Retention &amp; deletion above.</li>
   </ul>
 
   <h2>What we collect</h2>
-  <p>We don't operate an account system for MoneyForge — there's no MoneyForge cloud database of your prompts, your generations, or your usage. The one exception is the narrow device-limit record described above, used solely to enforce your license's device cap. Beyond that, the only information tied to a purchase is what your payment provider (Gumroad, LemonSqueezy, or Stripe) collects to process that purchase, governed by their own privacy policies.</p>
+  <p>We don't operate an account system for MoneyForge — there's no MoneyForge cloud database of your prompts, your generations, or your usage. What we do keep is the device-limit record described above, used to enforce your license's device cap, and support messages, described below. Beyond that, the only information tied to a purchase is what your payment provider (Gumroad, LemonSqueezy, or Stripe) collects to process that purchase, governed by their own privacy policies.</p>
+
+  <h2>Other posting accounts</h2>
+  <p>Where the installed app connects TikTok, Pinterest, Facebook or Threads through the same connection service, the same rule applies: tokens are held only until your app collects them. TikTok and Pinterest token renewals also pass through the service without being stored. Posts go from your computer to the platform.</p>
+
+  <h2>Support messages</h2>
+  <p>If you use the support chat or email us, your message goes to our support system. A cloud AI service helps sort it and draft replies, and we keep a ticket (how you contacted us, the details needed to help you and the reply) on Google Cloud. To have it deleted, email <a href="mailto:privacy@moneyforgestudio.com">privacy@moneyforgestudio.com</a>.</p>
 
   <h2>This website</h2>
   <p>moneyforgestudio.com uses Cloudflare Web Analytics to count page visits. It sets no cookies, doesn't fingerprint your browser, and gives us only totals such as page views, referring sites and countries. It is not used for advertising.</p>
