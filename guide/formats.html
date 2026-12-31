@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video formats drawn by code — MoneyForge User Guide</title>
+<meta name="description" content="How to make MoneyForge&#x27;s code-drawn video formats: charts, maps, simulations, explainers and more.">
+<meta name="application-name" content="MoneyForge">
+<meta property="og:site_name" content="MoneyForge">
+<meta property="og:title" content="Video formats drawn by code">
+<meta property="og:description" content="How to make MoneyForge&#x27;s code-drawn video formats: charts, maps, simulations, explainers and more.">
+<link rel="canonical" href="https://moneyforgestudio.com/guide/formats.html">
+<link rel="alternate" hreflang="en" href="https://moneyforgestudio.com/guide/formats.html">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://moneyforgestudio.com/guide/zh-tw/formats.html">
+<link rel="alternate" hreflang="zh-Hans-CN" href="https://moneyforgestudio.com/guide/zh-cn/formats.html">
+<link rel="alternate" hreflang="x-default" href="https://moneyforgestudio.com/guide/formats.html">
+<link rel="icon" href="/media/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/favicon/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #F5F1EA; --surface: #EBE4D8; --border: #D2C6B0;
+    --accent: #C15F26; --text: #211A14; --text-dim: #5C5044; --text-faint: #6F6152;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15100D; --surface: #1F1812; --border: #3A2E22; --accent: #E2793A; --text: #F2EAE0; --text-dim: #B8AC9E; --text-faint: #8A7E70; }
+  }
+  :root[data-theme="dark"] { --bg: #15100D; --surface: #1F1812; --border: #3A2E22; --accent: #E2793A; --text: #F2EAE0; --text-dim: #B8AC9E; --text-faint: #8A7E70; }
+  :root[data-theme="light"] { --bg: #F5F1EA; --surface: #EBE4D8; --border: #D2C6B0; --accent: #C15F26; --text: #211A14; --text-dim: #5C5044; --text-faint: #6F6152; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--border); padding: 20px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .wordmark { font-weight: 700; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
+  .wordmark span { color: var(--accent); }
+  .hlinks a { color: var(--text-dim); text-decoration: none; font-size: 14px; margin-left: 18px; }
+  .hlinks a:hover, .hlinks a[aria-current] { color: var(--accent); }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding: 40px 0 80px; }
+  nav.toc { font-size: 14px; position: sticky; top: 16px; align-self: start; }
+  nav.toc .label { font-family: Consolas, "Courier New", monospace; font-size: 11px; letter-spacing: 0.12em;
+                   text-transform: uppercase; color: var(--text-faint); margin: 0 0 8px; }
+  nav.toc ol { list-style: none; margin: 0 0 20px; padding: 0; }
+  nav.toc li { margin: 0; }
+  nav.toc a { display: block; padding: 4px 0 4px 10px; border-left: 2px solid var(--border);
+              color: var(--text-dim); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  nav.toc a[aria-current] { border-left-color: var(--accent); color: var(--text); font-weight: 600; }
+
+  main { min-width: 0; max-width: 720px; }
+  .eyebrow { font-family: Consolas, "Courier New", monospace; font-size: 12px; letter-spacing: 0.12em;
+             text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
+  h2 { font-size: 20px; margin: 40px 0 8px; padding-top: 8px; }
+  h3 { font-size: 16px; margin: 24px 0 6px; }
+  p.lede { color: var(--text-dim); margin-top: 0; font-size: 17px; }
+  a { color: var(--accent); }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code, kbd { font-family: Consolas, "Courier New", monospace; font-size: 0.92em;
+              background: var(--surface); border: 1px solid var(--border); padding: 0 4px; border-radius: 2px; }
+  .ui { font-weight: 600; }
+
+  .plate { position: relative; background: var(--surface); border: 1px solid var(--border);
+           padding: 18px 22px; margin: 18px 0; }
+  .plate::before, .plate::after, .plate .bl, .plate .br { content: ""; position: absolute; width: 14px; height: 14px; }
+  .plate::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+  .plate::after  { top: -1px; right: -1px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+  .plate .bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+  .plate .br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+  .plate > :first-child { margin-top: 0; }
+  .plate > :last-child { margin-bottom: 0; }
+  .plate .tag { font-family: Consolas, "Courier New", monospace; font-size: 11px; letter-spacing: 0.12em;
+                text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { font-family: Consolas, "Courier New", monospace; font-size: 11px; letter-spacing: 0.1em;
+       text-transform: uppercase; color: var(--text-dim); font-weight: 600; }
+  .tablewrap { overflow-x: auto; }
+
+  figure { margin: 20px 0; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); }
+  figcaption { font-size: 13px; color: var(--text-faint); margin-top: 6px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+  .cards a { display: block; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border);
+             text-decoration: none; color: var(--text); }
+  .cards a:hover { border-color: var(--accent); }
+  .cards strong { display: block; margin-bottom: 2px; }
+  .cards span { font-size: 13px; color: var(--text-dim); }
+
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 20px;
+           border-top: 1px solid var(--border); font-size: 14px; }
+  .pager a { text-decoration: none; }
+  .pager small { display: block; color: var(--text-faint); font-family: Consolas, "Courier New", monospace;
+                 font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .foot { margin-top: 40px; font-size: 14px; color: var(--text-faint); }
+
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    nav.toc { position: static; }
+    nav.toc ol { columns: 2; column-gap: 16px; }
+    .hlinks a.hide-sm { display: none; }
+  }
+</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e38a5fd4d5424fdfbf06c1cb4d2fab78"}'></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="../">MONEY<span>FORGE</span></a>
+    <div class="hlinks">
+      <a href="./" aria-current="page">User Guide</a>
+      <a href="../support.html" class="hide-sm">Support</a>
+      <a href="zh-tw/formats.html" lang="zh-Hant-TW">繁體中文</a>
+      <a href="zh-cn/formats.html" lang="zh-Hans-CN">简体中文</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents">
+    <p class="label">User Guide</p>
+    <ol>
+      <li><a href="./">Overview</a></li>
+      <li><a href="getting-started.html">Getting started</a></li>
+      <li><a href="create-basics.html">Create basics</a></li>
+      <li><a href="images.html">Images &amp; styles</a></li>
+      <li><a href="characters.html">Characters</a></li>
+      <li><a href="video-and-movies.html">Video &amp; movies</a></li>
+      <li><a href="music-videos.html">Music videos</a></li>
+      <li><a href="reels.html">Reels</a></li>
+      <li><a href="formats.html" aria-current="page">Formats</a></li>
+      <li><a href="voices.html">Voices &amp; cloning</a></li>
+      <li><a href="libraries.html">Libraries &amp; brand kits</a></li>
+      <li><a href="repurpose.html">Repurpose</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="distribution.html">Posting &amp; scheduling</a></li>
+      <li><a href="settings.html">Settings &amp; help</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Version 1.1</p>
+    <h1>Video formats drawn by code</h1>
+    <p class="lede">98 short video formats that MoneyForge draws with code instead of an image model.</p>
+<p><strong>These formats come with version 1.1. The current download, 1.0.6, does not include them.</strong></p>
+<p><a href="../formats.html">Watch a preview of every format →</a></p>
+<h2>How to make one</h2>
+<ol><li>Click <span class='ui'>Formats</span> in the left sidebar.</li><li>Pick a format. Its page lists the sample sets that come with it.</li><li>Pick a set and create the clip. It appears on the Dashboard, then in the Gallery.</li><li>Watch it and check the figures and the source line before you post it.</li></ol>
+<ul><li>Most formats need no image model and no video memory, so they also run on a 4 GB card.</li><li>Each set is checked before rendering. Rendering the same set twice is refused unless you choose to repeat it, because platforms limit repeated content.</li><li>Data formats show their source on screen. Formats that use invented names or numbers say so.</li><li>A format shows one of its prepared sets. It does not turn any topic you type into that format.</li></ul>
+<h2>All formats</h2>
+<h3>Data and money</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Chart race</td><td>Bars race up a ranking as the years pass, from a sourced data set.</td></tr><tr><td>Big number</td><td>One headline number counts up and lands on the source&#x27;s exact digits.</td></tr><tr><td>Receipt</td><td>A till receipt unrolls line by line and the total is added up by code.</td></tr><tr><td>Data poster</td><td>One headline number with quarterly bars and a per-second figure.</td></tr><tr><td>Line story</td><td>A dated series drawn as a growing line, with the change computed.</td></tr><tr><td>Compounding curve</td><td>A curve that compounds from a start value and a rate.</td></tr><tr><td>Purchasing power</td><td>Bars drain as consumer prices rise over the years.</td></tr><tr><td>Ranking board</td><td>Four to eight items sorted by one published number.</td></tr><tr><td>Doubling race</td><td>Countries race along lanes to the year their prices would double.</td></tr><tr><td>Two paths</td><td>The same money left as cash or put in a deposit, year by year.</td></tr><tr><td>Supply and demand</td><td>A demand curve and a supply curve meet at a price, then shift.</td></tr><tr><td>Pool model</td><td>A 3D pool shows a promise of more than it holds, round by round, with invented numbers.</td></tr><tr><td>Experiment board</td><td>A 30-day scoreboard of an invented experiment, filled in day by day.</td></tr><tr><td>Compare</td><td>Two-sided bars drawn to the true ratio, the winner decided by code.</td></tr><tr><td>Finance diorama</td><td>A small 3D town with one column that rises and falls with a documented share price, date by date.</td></tr><tr><td>Company documentary</td><td>A dark documentary clip of one company&#x27;s yearly revenue from SEC filings, with every figure computed.</td></tr><tr><td>Milestone card</td><td>A bright poster that counts revenue up month by month toward a goal: owner-confirmed numbers, or a stamped invented example.</td></tr><tr><td>Breaking News</td><td>A news-bulletin brief: red tag, headline, one big sourced number, three facts and a crawling ticker.</td></tr></table></div>
+<h3>Maps and history</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Map story</td><td>An outline map lights up a ranking from last to first.</td></tr><tr><td>History atlas</td><td>Dated markers on an outline map, for events at least 30 years old.</td></tr><tr><td>Route track</td><td>An atlas with a moving arrow, the distance and days of each leg.</td></tr><tr><td>Subject map</td><td>A topic drawn as a small invented country of regions.</td></tr><tr><td>Relief map</td><td>A halftone relief map of an invented island as the sea rises.</td></tr><tr><td>Territory globe</td><td>A turning globe of an invented planet divided into territories.</td></tr><tr><td>Network globe</td><td>A turning globe of an invented planet with an invented cable network.</td></tr><tr><td>Timeline strip</td><td>Dated events on a line at their true moments, with a moving cursor.</td></tr><tr><td>Terrain map</td><td>Real heights of one island as dots, while a what-if water level rises in big steps.</td></tr><tr><td>History borders</td><td>Approximate borders of one past state at dated snapshots, with the area computed from the data.</td></tr><tr><td>Paper map note</td><td>A country cut from torn paper on grid paper, with taped note cards and marker circles round each number; the density is computed.</td></tr></table></div>
+<h3>Space and physics</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Orbit simulation</td><td>Planets on true ellipses, moved by Kepler&#x27;s equation.</td></tr><tr><td>Light race</td><td>A pulse of light leaves Earth along lanes, with the light time computed.</td></tr><tr><td>Fall race</td><td>The same drop from one height on several worlds, compared by fall time.</td></tr><tr><td>Pendulum race</td><td>Pendulums of different lengths swing together, periods computed.</td></tr><tr><td>Black-hole radius</td><td>The Schwarzschild radius of a given mass, computed and checked.</td></tr><tr><td>Launch arcs</td><td>The same throw on Earth, Mars and the Moon in 3D.</td></tr><tr><td>Planet flyby</td><td>A flight past eight planets, each drawn next to Earth at true relative size.</td></tr><tr><td>Cosmos drift</td><td>A slow drift through an invented sky. An artistic piece, not data.</td></tr><tr><td>Blob agents</td><td>A real seeded simulation of blobs racing for food with an inherited speed.</td></tr><tr><td>3D cutaway</td><td>A planet with an eighth cut away, turning to show its layers.</td></tr></table></div>
+<h3>Engineering and machines</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Gear train</td><td>Meshed gears with real tooth counts, turning at the true ratio.</td></tr><tr><td>Beam forces</td><td>A beam on two supports, with the support forces worked out.</td></tr><tr><td>Hydraulic press</td><td>A cross-section showing how a small force becomes a large one.</td></tr><tr><td>Exploded layers</td><td>A stack of flat slabs pulls apart, each layer lit and named in turn.</td></tr><tr><td>Lever diagram</td><td>A plank on a fulcrum, a stick figure and the force needed.</td></tr><tr><td>Temple model</td><td>A simplified 3D Greek temple is built up and then turned.</td></tr><tr><td>Bridge model</td><td>A simplified 3D suspension bridge is built up and then turned.</td></tr><tr><td>Ship model</td><td>A simplified 3D ocean liner is built up and then turned.</td></tr><tr><td>Starship power</td><td>A 3D made-up starship and how it spends its power.</td></tr></table></div>
+<h3>Scale and maths</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>3D scale arena</td><td>Tall structures rise in a row at true relative height.</td></tr><tr><td>Scale lineup</td><td>Things stand in a row, each drawn to its true relative size.</td></tr><tr><td>Pyramid turntable</td><td>A pyramid rises and the camera turns once around it.</td></tr><tr><td>Square-cube law</td><td>Cubes built from unit cubes show surface and volume growing at different rates.</td></tr><tr><td>Twice as tall or wide</td><td>Which grows the volume more: doubling the height or the width.</td></tr><tr><td>Chessboard doubling</td><td>The wheat-and-chessboard problem, one square at a time.</td></tr><tr><td>Tower of Hanoi</td><td>Three discs are moved by the rules, then the moves needed for more discs.</td></tr></table></div>
+<h3>Algorithms and code</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Algorithm race</td><td>Dijkstra and A* search the same map at the same speed.</td></tr><tr><td>Flow diagram</td><td>A sequence diagram: messages travel between actors in order.</td></tr><tr><td>Flame graph</td><td>A real sampled profile of our own code.</td></tr><tr><td>CLI walkthrough</td><td>A terminal types real commands and prints their real output.</td></tr><tr><td>Code diff</td><td>A dark editor shows one real change from our own history.</td></tr><tr><td>Commit skyline</td><td>One building per day, one lit window per commit to our repository.</td></tr><tr><td>Tiny network</td><td>A tiny neural network does one forward pass in 3D, with every value computed.</td></tr><tr><td>Domino chain</td><td>Dominoes each taller than the last topple one after another.</td></tr><tr><td>Cause chain</td><td>Quantities joined by arrows, with a push travelling down the chain.</td></tr></table></div>
+<h3>Product and software</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Feature reel</td><td>A clip about MoneyForge itself, from file-backed features.</td></tr><tr><td>Bento grid</td><td>A keynote-style grid of tiles whose numbers count up.</td></tr><tr><td>Tier spotlight</td><td>Two licence cards, the price counting up to the stored value.</td></tr><tr><td>Search demo</td><td>A search panel with a word typed letter by letter.</td></tr><tr><td>Chat breakdown</td><td>An invented two-person chat appears message by message, with notes.</td></tr><tr><td>Mobile studio</td><td>A phone mockup whose app screen scrolls through tiles, one statement under each.</td></tr><tr><td>Titanium laptop</td><td>An invented laptop opens in 3D, the camera glides round it, one statement per view.</td></tr><tr><td>Spatial glass</td><td>The camera walks forward through stacked frosted glass panes, one idea on each.</td></tr></table></div>
+<h3>Explainers and quizzes</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Quiz</td><td>A five-second brain teaser with a countdown and the answer.</td></tr><tr><td>Explainer</td><td>A stick figure acts out a short explanation with props.</td></tr><tr><td>Health board</td><td>A stick-figure explainer for public-health topics, education only.</td></tr><tr><td>Medicine mechanism</td><td>How a medicine works in general, with no drug names, doses or advice.</td></tr><tr><td>Cell cutaway</td><td>A cell cut open: its parts light up one at a time, each with a plain sentence and its source.</td></tr><tr><td>Anatomy orbit</td><td>A simplified 3D heart model turns while its parts light up one at a time, each with a plain sentence and its source.</td></tr><tr><td>Vessel flow</td><td>Blood vessels as one clean loop: arteries, capillaries and veins light up in turn, each with a plain sourced sentence.</td></tr><tr><td>Glow cells</td><td>A dark microscopic scene of invented glowing life, with five plain sourced sentences about bioluminescence.</td></tr><tr><td>Birth stages</td><td>An abstract diagram of the three stages of labor, each with one plain sentence from a public health source.</td></tr><tr><td>Comic map</td><td>An original comic strip: a small traveller crosses an invented map, one place per panel, with captions and speech bubbles.</td></tr><tr><td>Thought fable</td><td>An original fable and thought experiment: two lamps, two boats and one shared jar of oil, ending on a question.</td></tr><tr><td>Machine cutaway</td><td>A simple 3D machine with its front cut away turns while its parts light up one by one, each with a plain sentence and source.</td></tr><tr><td>Stickman Director</td><td>Two stick figures talk a topic through over a drawn street, park or room, one speech bubble at a time, with the facts sourced.</td></tr></table></div>
+<h3>Type and art</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Quote reel</td><td>Short quotes land on the beat of our own music.</td></tr><tr><td>Beat art</td><td>Abstract number-made artwork that moves on the beat, with a few words.</td></tr><tr><td>Swiss grid</td><td>Very large lowercase words on a six-column grid.</td></tr><tr><td>Glitch HUD</td><td>A scanner panel whose readouts count up, with a rare glitch.</td></tr><tr><td>Ink essay</td><td>A short original essay appears word by word, key phrases marked.</td></tr><tr><td>Paper-cut layers</td><td>Layers of one whole cut from coloured paper, sliding in.</td></tr><tr><td>Liquid glass</td><td>A short manifesto in large serif type over soft, moving glass-like colour.</td></tr></table></div>
+<h3>Cases, sport and battle</h3><div class="tablewrap"><table><tr><th>Format</th><th>What the clip shows</th></tr><tr><td>Case board</td><td>Pinned cards and string for a closed historical case.</td></tr><tr><td>Clue scene</td><td>A 3D made-up room with numbered clues, shown in time order.</td></tr><tr><td>Force cards</td><td>Order-of-battle cards for two sides, strengths as the source prints them.</td></tr><tr><td>Seat diagram</td><td>Every seat of an invented parliament fills a half-circle, party by party.</td></tr><tr><td>Play diagram</td><td>A top-down pitch with an invented attacking play.</td></tr><tr><td>Corner diagram</td><td>A top-down track corner with an invented car and its speed along the line.</td></tr></table></div>
+    <nav class="pager" aria-label="Pages"><a href="reels.html"><small>← Previous</small>Reels</a><a href="voices.html" style="text-align:right"><small>Next →</small>Voices &amp; cloning</a></nav>
+    <p class="foot"><a href="../">Home</a> &middot; <a href="./">User Guide</a> &middot; <a href="../support.html">Support</a> &middot; <a href="../privacy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms of Service</a></p>
+  </main>
+</div>
+
+<script>
+  document.documentElement.setAttribute('data-theme',
+    localStorage.getItem('mf-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+</body>
+</html>
